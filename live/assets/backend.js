@@ -106,6 +106,7 @@
     async setFact(key, v) { this._op({ k: "facts", v: { key, fact: v.fact || "", scene: v.scene || "", base: v.base || "", at: Date.now() } }); }
     onFactsList(cb) { const f = () => cb(Object.assign({}, this.db.facts || {})); setTimeout(f, 0); return this.on("facts", f); }
     async setScreenMeta(m) { this._op({ k: "screen", v: Object.assign({}, m, { at: Date.now() }) }); }
+    async archiveShow() { return null; }
     async resetShow(keep) { this._op({ k: "reset", v: Object.assign(initialState(this.cfg), keep || {}) }); }
     /* pre-event check (demo: nothing to check) */
     async preflight() { return { demo: true }; }
@@ -289,6 +290,43 @@
       return this.show.collection("facts").onSnapshot(qs => { const o = {}; qs.docs.forEach(d => { o[d.id] = norm(d.data()); }); cb(o); }, () => {});
     }
     async setScreenMeta(m) { await this.show.collection("meta").doc("screen").set(Object.assign({}, m, { at: this.FV.serverTimestamp() })); }
+    /* Keep the evening before a reset wipes it. Everything goes into shows/archive-<show>-<date>-<time>
+       (and -p2, -p3… when it is too big for one document): the state with the results and the emoji counts,
+       the players and every vote. Phone ids are replaced by running numbers. Returns null when no round
+       was revealed, so rehearsal clicks and an empty lobby leave nothing behind. */
+    async archiveShow() {
+      const st = (await this.show.get({ source: "server" })).data() || {};
+      const rounds = Object.keys(st.results || {}).length;
+      if (!rounds) return null;
+      const idf = window.firebase.firestore.FieldPath.documentId(), showId = this.cfg.SHOW_ID;
+      const all = async (col) => {
+        const out = []; let last = null;
+        for (;;) {
+          let q = this.show.collection(col).orderBy(idf).limit(2000); if (last) q = q.startAfter(last);
+          const qs = await q.get({ source: "server" }); qs.docs.forEach(d => out.push(d.data()));
+          if (qs.size < 2000) break; last = qs.docs[qs.docs.length - 1].id;
+        }
+        return out;
+      };
+      const votes = await all("votes"), players = await all("players");
+      const ids = {}; let n = 0; const ix = (u) => (ids[u] = ids[u] || ++n);
+      const state = JSON.parse(JSON.stringify(Object.assign({}, st, { updatedAt: toMs(st.updatedAt) })));
+      const strip = (a) => { if (a && a.uid) a.uid = ix(a.uid); };
+      Object.values(state.results || {}).forEach(r => { strip(r.fastest); strip(r.lucky); }); strip(state.raffle);
+      const json = JSON.stringify({ format: 2, show: showId, state,
+        playerFields: ["phone", "ticket", "name", "prediction", "joinedAt"],
+        players: players.map(p => [ix(p.uid), p.ticket || "", p.name || "", p.prediction || "", toMs(p.joinedAt)]),
+        voteFields: ["round", "side", "phone", "firstAt", "at"],
+        votes: votes.map(v => [v.r, v.side, ix(v.uid), toMs(v.firstAt), toMs(v.at)]) });
+      const d = new Date(), p2 = (x) => String(x).padStart(2, "0");
+      const id = "archive-" + showId + "-" + d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes());
+      const SIZE = 300000, parts = Math.max(1, Math.ceil(json.length / SIZE));
+      for (let i = 0; i < parts; i++) {
+        await this.fs.collection("shows").doc(id + (i ? "-p" + (i + 1) : "")).set({ kind: "archive", show: showId, archivedAt: this.FV.serverTimestamp(),
+          part: i + 1, parts, counts: { rounds, players: players.length, votes: votes.length }, json: json.slice(i * SIZE, (i + 1) * SIZE) });
+      }
+      return { id, parts, rounds, players: players.length, votes: votes.length };
+    }
     /* keep: the evening's settings to carry over (screen, prizes, vote seconds…) */
     async resetShow(keep) {
       /* 1) close everything first, so no phone can vote or react while the old data is being deleted */
