@@ -1749,11 +1749,22 @@
     dangerZone() {
       const wrap = h("div", { class: "danger" });
       const ask = () => setKids(wrap, h("span", null, "לאפס את כל ההצבעות, הכרטיסים והתוצאות?"),
-        h("button", { class: "btn-danger", type: "button", onclick: async () => {
-          /* forget emojis counted before the reset, and keep the evening's settings */
-          clearTimeout(this._rxFlushT); this._rxFlushT = null; this.rxPend = {};
-          await this.be.resetShow(this.keepSettings());
-          this.rxPend = {}; if (this.crowd) this.crowd.reset(); this.toast("המופע אופס. ההגדרות של הערב נשארו.");
+        h("button", { class: "btn-danger", type: "button", onclick: async (e) => {
+          if (this._resetting) return; this._resetting = true; const b = e.currentTarget; b.disabled = true; b.textContent = "שומר ומאפס…";
+          try {
+            /* the evening is kept in the archive before anything is deleted; if that fails, stop, and let a second click reset without it */
+            let kept = null;
+            if (!this._archFailed) {
+              try { kept = await this.be.archiveShow(); }
+              catch (err) { this._archFailed = true; b.disabled = false; b.textContent = "לאפס בלי לשמור"; this.toast("שמירת הערב בארכיון נכשלה, והמופע לא אופס. לחיצה נוספת תאפס בלי לשמור."); return; }
+            }
+            this._archFailed = false;
+            /* forget emojis counted before the reset, and keep the evening's settings */
+            clearTimeout(this._rxFlushT); this._rxFlushT = null; this.rxPend = {};
+            await this.be.resetShow(this.keepSettings());
+            this.rxPend = {}; if (this.crowd) this.crowd.reset();
+            this.toast(kept ? "הערב נשמר בארכיון (" + kept.votes + " קולות), והמופע אופס. ההגדרות נשארו." : "המופע אופס. ההגדרות של הערב נשארו.");
+          } finally { this._resetting = false; }
         } }, "כן, לאפס"),
         h("button", { class: "btn-ghost", type: "button", onclick: () => setKids(wrap, btn) }, "ביטול"));
       const btn = h("button", { class: "btn-ghost btn-warn", type: "button", onclick: ask }, "איפוס מופע");
