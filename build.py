@@ -101,6 +101,8 @@ HERO_GOV = TV + "04192"       # רשויות
 HERO_CONTACT = TV + "04193"   # יצירת קשר
 HERO_ABOUT = TV + "04083"     # אודות
 HERO_GALLERY = TV + "04189"   # גלריה
+HERO_IL = TV + "04212"        # מסיבה ישראלית: ניקול וינון על הספה, ניקול בחצי הגלוי (ינון, 10.12.2026)
+IL_IMAGES = [TV + x for x in ("04219", "04326", "04196", "04332", "04256", "04237")]   # הפנים של המסיבה הישראלית: ניקול וינון
 
 def img(i, size=1600):
     """נתיב לתמונת במה לפי מזהה, בגודל 800 או 1600."""
@@ -1450,7 +1452,7 @@ for f in FORMATS:
 
     body = f"""
 <section class="hero">
-  {"" if f["slug"] == "israel" else hero_photo(HERO_TV if f["slug"] == "screen" else IMAGES[1][0])}
+  {hero_photo(HERO_IL) if f["slug"] == "israel" else hero_photo(HERO_TV if f["slug"] == "screen" else IMAGES[1][0])}
   <div class="hero-glow"></div>
   <div class="hero-seam"></div>
   <div class="hero-inner">
@@ -1481,7 +1483,7 @@ for f in FORMATS:
        + addons_block(only=N_ADDONS, texts=N_ADDON_TEXT, cta_href="contact.html").replace('<section id="addons">', '<section id="addons"><style>@media (min-width:900px){#addons .addons{grid-template-columns:repeat(3,1fr)}}</style>', 1) + nineties_packages_section()) if f["slug"] == "90s" else duel_block(d['side_a'], d['side_b'])}
 {mechanism_block(note=NOTE_SCREEN if f["slug"] == "screen" else NOTE_NO_SCREEN, head="ככה מוכרע הקרב")}
 {vids}
-{(screen_videos_section() + gallery_section(TVFILM_IMAGES[6:12], head="ההרכב של סדרות נגד סרטים", eyebrow="מהאולפן", credit=TVFILM_CREDIT)) if f["slug"] == "screen" else (il_phones_section() if f["slug"] == "israel" else gallery_section(IMAGES[3:6], head="תמונות מהבמה"))}
+{(screen_videos_section() + gallery_section(TVFILM_IMAGES[6:12], head="ההרכב של סדרות נגד סרטים", eyebrow="מהאולפן", credit=TVFILM_CREDIT)) if f["slug"] == "screen" else (il_phones_section() + gallery_section([t for t in TVFILM_IMAGES if t[0] in IL_IMAGES], head="ניקול, ינון והלהקה", eyebrow="הפנים של המסיבה", credit=TVFILM_CREDIT, sec_id="gallery-il") if f["slug"] == "israel" else gallery_section(IMAGES[3:6], head="תמונות מהבמה"))}
 {nineties_shows() if f["slug"] == "90s" else ""}
 {spec_block(spec, title="המפרט של המופע")}
 {il_faq_section() if f["slug"] == "israel" else (nineties_faq_section() if f["slug"] == "90s" else "")}
