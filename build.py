@@ -653,6 +653,9 @@ def formats_index():
 T = "assets/img/tmuna/"   # צילומי ההופעה בתמונע (19.11.2026), <id>-800.webp / <id>-1600.webp
 SHOW_PHOTOS_A = ["09307", "09347", "09303", "09350"]   # תאורה אדומה, לשורות בצד האדום
 SHOW_PHOTOS_B = ["09274", "09260", "09283", "09250"]   # תאורה כחולה, לשורות בצד הכחול
+# דף הבית: תמונות אווירה מהסשן במצלול, וניקול בכל אחת (ינון, 10.12.2026). אותן רשימות ב-site.js
+HOME_PHOTOS_A = ["03730", "04188", "04256", "04219"]
+HOME_PHOTOS_B = ["04244", "04196", "04277", "04193"]
 HE_DAYS = ["יום שני", "יום שלישי", "יום רביעי", "יום חמישי", "יום שישי", "שבת", "יום ראשון"]  # לפי weekday() של פייתון
 
 def load_shows(upcoming=True):
@@ -689,7 +692,7 @@ def show_waze(x):
 MARK_MIC = '<path d="M50 12a14 14 0 0114 14v22a14 14 0 01-28 0V26a14 14 0 0114-14zM28 46a22 22 0 0044 0M50 68v16M38 86h24"/>'
 MARK_VOTE = '<rect x="30" y="8" width="40" height="84" rx="8"/><path d="M40 70V58M50 70V40M60 70V50"/>'
 
-def show_rows(shows, prefix=""):
+def show_rows(shows, prefix="", home=False):
     """שורות ההופעות בסגנון לוח האירועים של nbshira.com. אותה תבנית בדיוק נבנית גם ב-site.js."""
     e = html.escape
     rows = []
@@ -697,8 +700,12 @@ def show_rows(shows, prefix=""):
         y, m, d = (int(v) for v in x["date"].split("-"))
         wd = HE_DAYS[datetime.date(y, m, d).weekday()]
         side = "a" if i % 2 == 0 else "b"
-        pool = SHOW_PHOTOS_A if side == "a" else SHOW_PHOTOS_B
-        photo = T + pool[(i // 2) % len(pool)]
+        if home:
+            pool = HOME_PHOTOS_A if side == "a" else HOME_PHOTOS_B
+            photo = "assets/img/tvfilm/" + pool[(i // 2) % len(pool)]
+        else:
+            pool = SHOW_PHOTOS_A if side == "a" else SHOW_PHOTOS_B
+            photo = T + pool[(i // 2) % len(pool)]
         info = " · ".join(e(v) for v in (x.get("note"), x.get("address")) if v)
         main = (f'<a class="btn btn-solid" href="{e(x["tickets"])}" target="_blank" rel="noopener">כרטיסים</a>' if x.get("tickets")
                 else f'<a class="btn btn-wa" href="{e(show_wa(x))}" target="_blank" rel="noopener">{ICON["wa"]} שריון מקום בוואטסאפ</a>')
@@ -718,12 +725,12 @@ def show_rows(shows, prefix=""):
 </article>""")
     return "\n".join(rows)
 
-def static_shows(limit=None):
+def static_shows(limit=None, home=False):
     """הגרסה הסטטית, כדי שהדף לא ייראה ריק לפני שה-JS נטען. site.js מחליף אותה בגרסה עדכנית."""
     shows = load_shows()
     if not shows:
         return '<div class="empty-state">אין כרגע תאריכים פתוחים לקהל הרחב.</div>'
-    return show_rows(shows[:limit] if limit else shows)
+    return show_rows(shows[:limit] if limit else shows, home=home)
 
 def write_calendars():
     """קובץ יומן (ics) לכל הופעה קרובה, בתיקייה cal/. נוצר מחדש בכל בנייה."""
@@ -1179,8 +1186,8 @@ def home_shows():
       <div class="eyebrow">לוח ההופעות</div>
       <h2>ההופעות הקרובות</h2>
     </div>
-    <div class="sx-list" data-shows-list data-limit="3">
-{static_shows(limit=3)}
+    <div class="sx-list" data-shows-list data-limit="3" data-photos="home">
+{static_shows(limit=3, home=True)}
     </div>
     <div class="cta-row center mt-32"><a class="btn btn-outline" href="shows.html">ללוח ההופעות המלא</a></div>
   </div>

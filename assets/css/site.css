@@ -712,10 +712,6 @@ body.theme-screen .duel-row .side.film .who{color:#e8a33d;}
   .sx-strip{grid-template-columns:1fr 1fr;}
 }
 .home-shows .sx-row{min-height:150px;}
-/* דף הבית: שורות ההופעות בלי צילומי הבמה. צילומי הניינטיז (דגלים, רעות) נשארים רק בעמוד הניינטיז ובלוח ההופעות (10.12.2026) */
-.home-shows .sx-photo{display:none;}
-.home-shows .sx-row{grid-template-columns:minmax(220px,330px) minmax(0,1fr);}
-@media (max-width:900px){ .home-shows .sx-row{grid-template-columns:1fr;} }
 @media (max-width:600px){ .sx-acts .btn:first-child{flex-basis:100%;} }
 
 /* ---- פס פעולה קבוע בנייד (במקום העיגול הירוק) ---- */
