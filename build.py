@@ -55,17 +55,51 @@ IMAGES = [   # צילומי ההופעה בתמונע, תל אביב (19.11.2026
     ("assets/img/tmuna/09350", "הסולנית והבסיסט מתחת לדגל האמריקאי", False),
     ("assets/img/tmuna/09393", "הסולן בעשן הבמה", True),
 ]
+# צילומי הסשן באולפן מצלול (ניצן טרגן, דצמבר 2026): ההרכב של סדרות נגד סרטים, ניקול רודוי וינון בר שירה.
+# אלה התמונות של כל העמודים חוץ מעמוד הניינטיז. ה-EXIF והמיקום הוסרו (tools/site_images.py בסביבת העבודה).
+# יחס ניקול/ינון בתמונות של סולנים: 55–45 לטובת ניקול (ינון, 10.12.2026).
+TV = "assets/img/tvfilm/"
+TVFILM_CREDIT = "צילום: ניצן טרגן"
+TVFILM_IMAGES = [   # (נתיב, תיאור, לאורך?)
+    (TV + "04188", "ניקול רודוי וינון בר שירה באולפן", False),
+    (TV + "04326", "ניקול רודוי צוחקת מול המיקרופון", True),
+    (TV + "04244", "ההרכב של סדרות נגד סרטים: ניקול רודוי, ינון בר שירה והנגנים", False),
+    (TV + "04332", "ינון בר שירה שר מול המיקרופון", True),
+    (TV + "03748", "ניקול רודוי בשמלת ערב צהובה", True),
+    (TV + "04283", "ולאד פוזיילוב עם הגיטרה החשמלית", True),
+    (TV + "04196", "ניקול רודוי וינון בר שירה צוחקים", False),
+    (TV + "03730", "ניקול רודוי רוקדת, תומר כהן בתופים מאחור", False),
+    (TV + "04256", "ניקול רודוי, ינון בר שירה והלהקה, מקלות התופים באוויר", False),
+    (TV + "03783", "ניקול רודוי מחייכת בפתח האולפן", True),
+    (TV + "04043", "תומר כהן וינון בר שירה צוחקים מאחורי הקלעים", False),
+    (TV + "04219", "ינון בר שירה וניקול רודוי רוקדים", False),
+    (TV + "04168", "עומר מתתיהו וולאד פוזיילוב באולפן", False),
+    (TV + "04224", "ניקול רודוי עם הגב למצלמה, ידיים בשיער", True),
+    (TV + "04086", "ינון בר שירה מאחורי הקלעים", False),
+    (TV + "04193", "ניקול רודוי וינון בר שירה, יד על הלחי", False),
+    (TV + "03817", "חן ירמיצקי וינון בר שירה", True),
+    (TV + "04268", "ניקול רודוי וינון בר שירה, ידיים שלובות", False),
+    (TV + "04277", "ניקול רודוי מחייכת, ינון בר שירה מאחוריה", False),
+    (TV + "04269", "ינון בר שירה מציץ מאחורי ניקול רודוי", False),
+]
+HERO_TV = TV + "04244"        # סדרות נגד סרטים
+HERO_EVENTS = TV + "04196"    # אירועי חברה
+HERO_GOV = TV + "04239"       # רשויות
+HERO_CONTACT = TV + "04193"   # יצירת קשר
+HERO_ABOUT = TV + "04256"     # אודות
+HERO_GALLERY = TV + "03730"   # גלריה
+
 def img(i, size=1600):
     """נתיב לתמונת במה לפי מזהה, בגודל 800 או 1600."""
     return f"{i}-{size}.webp"
 def hero_photo(i):
     """רקע הפתיחה: 800 בנייד, 1600 במסך רחב. תמונה שאינה מתיקיית הבמה עוברת כמו שהיא."""
-    if i.startswith(W) or i.startswith("assets/img/tmuna/"):
+    if i.startswith(W) or i.startswith("assets/img/tmuna/") or i.startswith(TV):
         return f'<div class="hero-photo" style="--hp:url(\'/{img(i,800)}\');--hp-l:url(\'/{img(i)}\')"></div>'
     return f'<div class="hero-photo" style="--hp:url(\'/{i}\');--hp-l:url(\'/{i}\')"></div>'
 def og_of(i):
-    return f"{SITE_URL}/{i}-og.jpg"   # קיים ל-09122 ו-09202 מתיקיית תמונע
-HERO_IMG = IMAGES[0][0]
+    return f"{SITE_URL}/{i}-og.jpg"   # קיים ל-09122 ו-09202 מתיקיית תמונע, ולתמונות ההירו בתיקיית tvfilm
+HERO_IMG = TV + "04188"   # דף הבית: ניקול וינון (ינון, 10.12.2026)
 OG = {k: f"{SITE_URL}/assets/img/og/{k}.jpg" for k in ("home", "tv-vs-film", "events", "israel", "shows")}
 
 VIDEOS = [
@@ -482,8 +516,8 @@ DUELS_SECTION = """<section id="duels">
 </section>"""
 
 # ביוגרפיות הסולנים (14.11.2026). אותו נוסח בחוברות ובחבילת הפרסום.
-NICOLE_PHOTO = "assets/img/nicole-rodoy.jpg"
-YINON_PHOTO = "assets/img/yinon-bar-shira.jpg"
+NICOLE_PHOTO = "assets/img/tvfilm/voice-nicole.jpg"   # מהסשן במצלול (10.12.2026)
+YINON_PHOTO = "assets/img/tvfilm/voice-yinon.jpg"
 NICOLE_BIO = ("זמרת ושחקנית. מופיעה בהפקות מוזיקליות, בפרויקטים אמנותיים ובמחזות זמר "
               "(״צלילי המוזיקה״, ״LEA״, מופעי קברט ועוד). בוגרת ״המסלול לתיאטרון ומחזות זמר״ ולהקה צבאית.")
 YINON_BIO = ("בוגר בית הספר רימון. זמר בצמד ״רטרו״ לקבלות פנים ובלהקת המחווה ״טופ גאנז״. "
@@ -491,14 +525,14 @@ YINON_BIO = ("בוגר בית הספר רימון. זמר בצמד ״רטרו״ 
 BAND_LINE = ("ולצידם על הבמה: <b>ולאד פוזיילוב</b> (גיטרה וקולות, ״הכל בגלל ג׳ני״), "
              "<b>חן ירמיצקי</b> (קלידים, הראסטיז), <b>עומר מתתיהו</b> (בס) ו<b>תומר כהן</b> (תופים, Honeybee).")
 
-CREW = [  # עיגולי פנים מתוך צילומי תמונע (תומר: צילום שלו). שמות אומתו מול ינון, 19.11.2026
+CREW = [  # עיגולי פנים מהסשן במצלול (10.12.2026). שמות אומתו מול ינון, 19.11.2026
     ("vlad", "ולאד פוזיילוב", "גיטרה וקולות", "״הכל בגלל ג׳ני״"),
     ("chen", "חן ירמיצקי", "קלידים", "הראסטיז"),
     ("omer", "עומר מתתיהו", "בס", ""),
     ("tomer", "תומר כהן", "תופים", "Honeybee"),
 ]
 def crew_html():
-    return "".join(f'<li><img src="assets/img/tmuna/face-{k}.webp" alt="{n}" loading="lazy" width="400" height="400">'
+    return "".join(f'<li><img src="assets/img/tvfilm/face-{k}.webp" alt="{n}" loading="lazy" width="400" height="400">'
                    f'<b>{n}</b><span>{r}{(" · " + x) if x else ""}</span></li>' for k, n, r, x in CREW)
 
 def voices_block(head="הקולות של סדרות נגד סרטים", eyebrow="על הבמה", crew=True, nicole=True, note="",
@@ -566,26 +600,27 @@ def video_section(vids, head="צפו בקרב מקרוב", eyebrow="בפעולה
   </div>
 </section>"""
 
-def gallery_section(imgs, head="תמונות מהבמה", eyebrow="גלריה", link_more=True):
+def gallery_section(imgs, head="תמונות מהבמה", eyebrow="גלריה", link_more=True, credit=None, lightbox=True, sec_id="gallery"):
     figs = "".join(
         '<figure class="reveal"><img src="%s" srcset="%s 800w, %s 1600w" sizes="(max-width:700px) 50vw, 400px" data-full="%s" alt="%s" loading="lazy" width="800" height="%d"></figure>' % (img(u,800), img(u,800), img(u), img(u), html.escape(a), 1200 if c else 533)
         for u, a, c in imgs)
     more = ('<div class="cta-row center mt-32"><a class="btn btn-outline" href="gallery.html">לגלריה המלאה</a></div>'
             if link_more else "")
-    return f"""<section id="gallery">
-  <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow">{eyebrow}</div><h2>{head}</h2></div>
-    <div class="gallery masonry">{figs}</div>
-    <p class="photo-credit">{PHOTO_CREDIT}</p>
-    {more}
-  </div>
-</section>
+    lb = """
 <div class="lightbox" role="dialog" aria-modal="true" aria-label="תצוגת תמונה">
   <button class="close" aria-label="סגירה">&times;</button>
   <button class="arrow prev" aria-label="הקודם">&rsaquo;</button>
   <img src="" alt="">
   <button class="arrow next" aria-label="הבא">&lsaquo;</button>
-</div>"""
+</div>""" if lightbox else ""
+    return f"""<section id="{sec_id}">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">{eyebrow}</div><h2>{head}</h2></div>
+    <div class="gallery masonry">{figs}</div>
+    <p class="photo-credit">{credit or PHOTO_CREDIT}</p>
+    {more}
+  </div>
+</section>{lb}"""
 
 def formats_index():
     cards = ""
@@ -1201,7 +1236,7 @@ home_body = f"""
 {addons_compact()}
 {video_section(VIDEOS_NO_TRAILER, head="צפו בקרב מקרוב", sub="ביצועים חיים ממופע הניינטיז, ותגובות הקהל בזמן ההצבעה. המנגנון זהה בכל המופעים.", limit=2)}
 {audience_block()}
-{gallery_section(IMAGES[:6], head="תמונות מהבמה")}
+{gallery_section(TVFILM_IMAGES[:6], head="תמונות מהאולפן", credit=TVFILM_CREDIT)}
 {contact_band("רוצים את הקרב הזה באירוע שלכם?",
               "אפשר להתקשר, לשלוח וואטסאפ, או למלא את טופס ההזמנה עם התאריך והמקום, ונחזור אליכם עם הצעה.",
               '<a class="btn btn-outline" href="contact.html">לטופס ההזמנה</a>')}
@@ -1394,7 +1429,7 @@ for f in FORMATS:
 
     body = f"""
 <section class="hero">
-  {"" if f["slug"] == "israel" else hero_photo(HERO_SCREEN if f["slug"] == "screen" else IMAGES[1][0])}
+  {"" if f["slug"] == "israel" else hero_photo(HERO_TV if f["slug"] == "screen" else IMAGES[1][0])}
   <div class="hero-glow"></div>
   <div class="hero-seam"></div>
   <div class="hero-inner">
@@ -1425,7 +1460,7 @@ for f in FORMATS:
        + addons_block(only=N_ADDONS, texts=N_ADDON_TEXT, cta_href="contact.html").replace('<section id="addons">', '<section id="addons"><style>@media (min-width:900px){#addons .addons{grid-template-columns:repeat(3,1fr)}}</style>', 1) + nineties_packages_section()) if f["slug"] == "90s" else duel_block(d['side_a'], d['side_b'])}
 {mechanism_block(note=NOTE_SCREEN if f["slug"] == "screen" else NOTE_NO_SCREEN, head="ככה מוכרע הקרב")}
 {vids}
-{screen_videos_section() if f["slug"] == "screen" else (il_phones_section() if f["slug"] == "israel" else gallery_section(IMAGES[3:6], head="תמונות מהבמה"))}
+{(screen_videos_section() + gallery_section(TVFILM_IMAGES[6:12], head="ההרכב של סדרות נגד סרטים", eyebrow="מהאולפן", credit=TVFILM_CREDIT)) if f["slug"] == "screen" else (il_phones_section() if f["slug"] == "israel" else gallery_section(IMAGES[3:6], head="תמונות מהבמה"))}
 {nineties_shows() if f["slug"] == "90s" else ""}
 {spec_block(spec, title="המפרט של המופע")}
 {il_faq_section() if f["slug"] == "israel" else (nineties_faq_section() if f["slug"] == "90s" else "")}
@@ -1474,7 +1509,7 @@ page("shows.html", "הופעות קרובות — Soundclash",
 # ============================================================================
 gallery_body = f"""
 <section class="hero compact">
-  {hero_photo(IMAGES[1][0])}
+  {hero_photo(HERO_GALLERY)}
   <div class="hero-glow"></div>
   <div class="hero-inner">
     <div class="eyebrow">מהבמה</div>
@@ -1484,7 +1519,8 @@ gallery_body = f"""
   </div>
 </section>
 
-{gallery_section(IMAGES, head="כל התמונות", eyebrow="גלריה", link_more=False)}
+{gallery_section(TVFILM_IMAGES, head="סדרות נגד סרטים", eyebrow="ניקול רודוי, ינון בר שירה והלהקה", link_more=False, credit=TVFILM_CREDIT, lightbox=False, sec_id="gallery-tvfilm")}
+{gallery_section(IMAGES, head="ניינטיז", eyebrow="ארה״ב נגד בריטניה · תמונע, תל אביב", link_more=False)}
 {crowd_card(wrap=True)}
 {video_section(GALLERY_VIDEOS, head="וידאו מההופעות", eyebrow="וידאו", limit=3)}
 {contact_band("רוצים לראות את זה אצלכם?",
@@ -1493,7 +1529,7 @@ gallery_body = f"""
 """
 page("gallery.html", "גלריה — Soundclash",
      "תמונות ווידאו מהופעות Soundclash: הלהקה על הבמה, הקהל בהצבעה, ורגעים מתוך הקרב.",
-     gallery_body, "gallery", theme="theme-90", og_img=og_of(IMAGES[1][0]))
+     gallery_body, "gallery", theme="theme-90", og_img=og_of(HERO_GALLERY))
 
 
 # ============================================================================
@@ -1508,22 +1544,23 @@ LINEUP = [
     ("עומר מתתיהו",    "בס"),
     ("תומר כהן",       "תופים"),
 ]
-BAND_PHOTOS = [  # השמות אומתו מול ינון (19.11.2026)
-    ("09393", "ינון בר שירה", "שירה וגיטרה אקוסטית"),
-    ("09363", "רעות זורמן", "שירה וגיטרה חשמלית, ניינטיז"),
-    ("09381", "ולאד פוזיילוב וחן ירמיצקי", "גיטרה מובילה וקלידים"),
-    ("09270-2", "עומר מתתיהו", "בס"),
-    ("tomer", "תומר כהן", "תופים"),
+BAND_PHOTOS = [  # מהסשן במצלול (10.12.2026). השמות אומתו מול ינון (19.11.2026)
+    ("04326", "ניקול רודוי", "שירה"),
+    ("04332", "ינון בר שירה", "שירה וגיטרה אקוסטית"),
+    ("04283", "ולאד פוזיילוב", "גיטרה מובילה וקולות"),
+    ("03811", "חן ירמיצקי", "קלידים"),
+    ("03981", "עומר מתתיהו", "בס"),
+    ("03799", "תומר כהן", "תופים"),
 ]
 def band_photos():
-    cards = "".join(f'<figure class="band-card reveal"><img src="{T}{i}-800.webp" alt="{n}, {r}" loading="lazy" width="800" height="1200"{' style="object-position:50% 55%"' if i == "tomer" else ""}>'
+    cards = "".join(f'<figure class="band-card reveal"><img src="{TV}{i}-800.webp" alt="{n}, {r}" loading="lazy" width="800" height="1200">'
                     f'<figcaption><b>{n}</b><span>{r}</span></figcaption></figure>' for i, n, r in BAND_PHOTOS)
     return f"""<section id="band">
   <div class="wrap">
     <div class="section-head reveal"><div class="eyebrow">על הבמה</div><h2>הלהקה</h2>
-      <p>ששת הנגנים של Soundclash, ברובם מההופעה בתמונע, תל אביב.</p></div>
+      <p>ההרכב של Soundclash, מהסשן באולפן מצלול.</p></div>
     <div class="band-grid">{cards}</div>
-    <p class="photo-credit">צילומי הבמה: ירון וג וענת מגריל</p>
+    <p class="photo-credit">{TVFILM_CREDIT}</p>
     <div class="cta-row center mt-32"><a class="btn btn-outline" href="gallery.html">לגלריה המלאה</a></div>
   </div>
 </section>"""
@@ -1532,7 +1569,7 @@ lineup_html = "".join('<li><b>%s</b> — %s</li>' % (name, role) for name, role 
 
 about_body = f"""
 <section class="hero compact">
-  {hero_photo(IMAGES[0][0])}
+  {hero_photo(HERO_ABOUT)}
   <div class="hero-glow"></div>
   <div class="hero-seam"></div>
   <div class="hero-inner">
@@ -1587,7 +1624,7 @@ contact_people = "".join(
 
 contact_body = f"""
 <section class="hero compact">
-  {hero_photo(IMAGES[1][0])}
+  {hero_photo(HERO_CONTACT)}
   <div class="hero-glow"></div>
   <div class="hero-seam"></div>
   <div class="hero-inner">
@@ -1698,7 +1735,7 @@ contact_body = f"""
 """
 page("contact.html", "יצירת קשר והזמנת המופע — Soundclash",
      "להזמנת מופע Soundclash: טלפון 054-6738192, וואטסאפ או טופס הזמנה. מועדונים, אירועי חברה, מחלקות תרבות ופסטיבלים.",
-     contact_body, "contact", theme="theme-90", og_img=og_of(IMAGES[1][0]))
+     contact_body, "contact", theme="theme-90", og_img=og_of(HERO_CONTACT))
 
 
 # ============================================================================
@@ -1922,7 +1959,7 @@ events_body = r"""<section class="hero hero-corp">
 events_body = (events_body.replace("{WA}", ICON["wa"]).replace("{PH}", ICON["phone"])
                .replace("{DUELS}", DUELS_SECTION)
                .replace("{HERO_SCREEN}", HERO_SCREEN)
-               .replace("{hero_photo(HERO_SCREEN)}", hero_photo(HERO_SCREEN))
+               .replace("{hero_photo(HERO_SCREEN)}", hero_photo(HERO_EVENTS))
                .replace("<!--SVIDS-->", svids_html())
                .replace("{VOICES}", voices_block(head="מי על הבמה", eyebrow="הנבחרת"))
                .replace("{ADDONS}", addons_block(head="מה עוד אפשר להוסיף לערב", sub="מוסיפים מה שמתאים לאירוע שלכם. כל התוספות מגיעות איתנו, בלי ספק נוסף לתאם.", cta=False))
@@ -1979,7 +2016,7 @@ GOV_SPEC = [
 
 gov_body = f"""
 <section class="hero compact">
-  {hero_photo(IMAGES[1][0])}
+  {hero_photo(HERO_GOV)}
   <div class="hero-glow"></div>
   <div class="hero-seam"></div>
   <div class="hero-inner">
