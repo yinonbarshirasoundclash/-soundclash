@@ -1186,7 +1186,7 @@ def proof_strip():
         <blockquote>״החבר׳ה אצלנו עפו עליכם. קיבלתם פירגון עד השמיים.״</blockquote>
         <figcaption>שחר הרוש · קהילת אלפא, אלפי מנשה · כ-200 משתתפים</figcaption>
       </figure>
-      <div class="ps-venues reveal"><span>הופענו ב:</span> <b>גולה</b>, מרכז ההופעות של עיריית פתח תקווה · <b>תמונע</b> תל אביב · <b>וונדרבר</b> חיפה · <b>אלפא פאב</b> אלפי מנשה · <b>בלה צ'או</b> ראשון לציון</div>
+      <div class="ps-venues reveal"><span>הופענו ב:</span> <b>גולה</b>, מרכז ההופעות של עיריית פתח תקווה · <b>תמונע</b> תל אביב · <b>וונדרבר</b> חיפה · <b>קהילת אלפא</b> אלפי מנשה · <b>בלה צ'או</b> ראשון לציון</div>
       <p class="ps-cap">בסרטון: וונדרבר, חיפה, ספטמבר 2026. צילום טלפון מתוך הקהל.</p>
     </div>
     {crowd_clip()}
@@ -1805,7 +1805,7 @@ events_body = r"""<section class="hero hero-corp">
       <ul data-past-venues>
         <li><b>תמונע</b><span>תל אביב</span></li>
         <li><b>וונדרבר</b><span>חיפה</span></li>
-        <li><b>אלפא פאב</b><span>אלפי מנשה</span></li>
+        <li><b>קהילת אלפא</b><span>אלפי מנשה</span></li>
         <li><b>גולה</b><span>פתח תקווה</span></li>
         <li><b>בלה צ'או</b><span>ראשון לציון</span></li>
       </ul>
