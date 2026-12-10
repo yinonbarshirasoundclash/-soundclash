@@ -601,6 +601,11 @@ a.inline{color:var(--accent); text-decoration:underline; text-underline-offset:3
 
 /* ---- רקע הפתיחה: תמונה קטנה בנייד, גדולה במסך רחב ---- */
 @media (min-width:700px){ .hero-photo{background-image:var(--hp-l, var(--hp));} }
+/* תמונות ההירו מהסשן במצלול: יותר בהירות, ניקול בחצי השמאלי (התפר מכהה את החצי הימני), ובנייד החיתוך זז שמאלה (10.12.2026) */
+.hero-photo.hp-tv{opacity:.68; background-position:26% 30%;}
+.hero-photo.hp-tv::after{background:linear-gradient(180deg, rgba(11,10,9,.45) 0%, rgba(11,10,9,.2) 40%, rgba(11,10,9,.85) 100%);}
+.hero:has(.hp-tv) .hero-seam{opacity:.5;}
+@media (min-width:700px){ .hero-photo.hp-tv{background-position:center 30%;} }
 
 /* ---- קריאוּת בנייד: טקסט רץ 16, כיתובים 14.5 לפחות ---- */
 .step p,.format-card p,.spec-row dd,.spec-row dt,.aud-card p,.voice p,.duel-card p,.addon span,.pkg-for,
