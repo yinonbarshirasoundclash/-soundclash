@@ -95,7 +95,7 @@ TVFILM_IMAGES = [   # (נתיב, תיאור, לאורך?)
     (TV + "04290", "חן ירמיצקי בקלידים", True),
     (TV + "04237", "כל ההרכב של סדרות נגד סרטים", False),
 ]
-HERO_TV = TV + "04196"        # סדרות נגד סרטים
+HERO_TV = TV + "04244"        # סדרות נגד סרטים: כל ההרכב, ניקול במרכז (נעמה, 11.12.2026)
 HERO_EVENTS = TV + "04189"    # אירועי חברה (ינון, 10.12.2026: 4189 ולא 4190, ניקול יפה יותר)
 HERO_GOV = TV + "04192"       # רשויות
 HERO_CONTACT = TV + "04193"   # יצירת קשר
@@ -110,12 +110,19 @@ def img(i, size=1600):
 def hero_photo(i):
     """רקע הפתיחה: 800 בנייד, 1600 במסך רחב. תמונה שאינה מתיקיית הבמה עוברת כמו שהיא."""
     if i.startswith(W) or i.startswith("assets/img/tmuna/") or i.startswith(TV):
-        tv = " hp-tv" if i.startswith(TV) else ""
-        return f'<div class="hero-photo{tv}" style="--hp:url(\'/{img(i,800)}\');--hp-l:url(\'/{img(i)}\')"></div>'
+        if i.startswith(TV):
+            # תמונות הסשן במצלול: תמונה גלויה בראש הפתיחה והטקסט מתחתיה, אף פעם לא כיתוב על פנים (נעמה, 11.12.2026)
+            pos = HERO_POS.get(i, "center 35%")
+            alt = next((t[1] for t in TVFILM_IMAGES if t[0] == i), "ניקול רודוי, ינון בר שירה והלהקה")
+            return (f'<figure class="hero-pic" style="--pos:{pos}"><img src="/{img(i,800)}" '
+                    f'srcset="/{img(i,800)} 800w, /{img(i)} 1600w" sizes="100vw" alt="{alt}" fetchpriority="high"></figure>')
+        return f'<div class="hero-photo" style="--hp:url(\'/{img(i,800)}\');--hp-l:url(\'/{img(i)}\')"></div>'
     return f'<div class="hero-photo" style="--hp:url(\'/{i}\');--hp-l:url(\'/{i}\')"></div>'
 def og_of(i):
     return f"{SITE_URL}/{i}-og.jpg"   # קיים ל-09122 ו-09202 מתיקיית תמונע, ולתמונות ההירו בתיקיית tvfilm
-HERO_IMG = TV + "04198"   # דף הבית: ניקול בחצי השמאלי, כי התפר מכהה את הימני (ינון, 10.12.2026)
+HERO_IMG = TV + "04256"   # דף הבית: כל הלהקה, מקלות התופים באוויר, ניקול וינון במרכז (נעמה, 11.12.2026: לא שלוש פתיחות של ניקול לבד)
+# נקודת החיתוך של כל תמונת פתיחה, כך שניקול וינון (או הלהקה) נכנסים שלמים גם בנייד וגם במחשב
+HERO_POS = {TV + "04256": "60% 30%", TV + "04244": "50% 32%", TV + "04212": "45% 40%", TV + "04189": "50% 35%"}
 OG = {k: f"{SITE_URL}/assets/img/og/{k}.jpg" for k in ("home", "tv-vs-film", "events", "israel", "shows")}
 
 VIDEOS = [
