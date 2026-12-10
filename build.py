@@ -110,10 +110,10 @@ def img(i, size=1600):
 def hero_photo(i):
     """רקע הפתיחה: 800 בנייד, 1600 במסך רחב. תמונה שאינה מתיקיית הבמה עוברת כמו שהיא."""
     if i.startswith(W) or i.startswith("assets/img/tmuna/") or i.startswith(TV):
-        if i.startswith(TV):
-            # תמונות הסשן במצלול: תמונה גלויה בראש הפתיחה והטקסט מתחתיה, אף פעם לא כיתוב על פנים (נעמה, 11.12.2026)
+        if i.startswith(TV) or i == HERO_90:
+            # תמונות הסשן במצלול, וגם פתיחת הניינטיז: תמונה גלויה בראש הפתיחה והטקסט מתחתיה, אף פעם לא כיתוב על פנים (נעמה, 11.12.2026)
             pos = HERO_POS.get(i, "center 35%")
-            alt = next((t[1] for t in TVFILM_IMAGES if t[0] == i), "ניקול רודוי, ינון בר שירה והלהקה")
+            alt = next((t[1] for t in TVFILM_IMAGES + IMAGES if t[0] == i), "ניקול רודוי, ינון בר שירה והלהקה")
             return (f'<figure class="hero-pic" style="--pos:{pos}"><img src="/{img(i,800)}" '
                     f'srcset="/{img(i,800)} 800w, /{img(i)} 1600w" sizes="100vw" alt="{alt}" fetchpriority="high"></figure>')
         return f'<div class="hero-photo" style="--hp:url(\'/{img(i,800)}\');--hp-l:url(\'/{img(i)}\')"></div>'
@@ -122,7 +122,8 @@ def og_of(i):
     return f"{SITE_URL}/{i}-og.jpg"   # קיים ל-09122 ו-09202 מתיקיית תמונע, ולתמונות ההירו בתיקיית tvfilm
 HERO_IMG = TV + "04256"   # דף הבית: כל הלהקה, מקלות התופים באוויר, ניקול וינון במרכז (נעמה, 11.12.2026: לא שלוש פתיחות של ניקול לבד)
 # נקודת החיתוך של כל תמונת פתיחה, כך שניקול וינון (או הלהקה) נכנסים שלמים גם בנייד וגם במחשב
-HERO_POS = {TV + "04256": "60% 30%", TV + "04244": "50% 32%", TV + "04212": "45% 40%", TV + "04189": "50% 35%"}
+HERO_90 = "assets/img/tmuna/09122"   # ניינטיז: כל הלהקה עם רעות על הבמה בתמונע (תאורה ירוקה, רעות מחייכת), הדגלים והקהל. באותו סגנון של שאר העמודים (נעמה, 11.12.2026)
+HERO_POS = {HERO_90: "50% 25%", TV + "04256": "60% 30%", TV + "04244": "50% 32%", TV + "04212": "45% 40%", TV + "04189": "50% 35%"}
 OG = {k: f"{SITE_URL}/assets/img/og/{k}.jpg" for k in ("home", "tv-vs-film", "events", "israel", "shows")}
 
 VIDEOS = [
@@ -1459,7 +1460,7 @@ for f in FORMATS:
 
     body = f"""
 <section class="hero">
-  {hero_photo(HERO_IL) if f["slug"] == "israel" else hero_photo(HERO_TV if f["slug"] == "screen" else IMAGES[1][0])}
+  {hero_photo(HERO_IL) if f["slug"] == "israel" else hero_photo(HERO_TV if f["slug"] == "screen" else HERO_90)}
   <div class="hero-glow"></div>
   <div class="hero-seam"></div>
   <div class="hero-inner">
