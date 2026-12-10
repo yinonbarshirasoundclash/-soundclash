@@ -929,3 +929,13 @@ body.theme-screen .duel-row .side.film .who{color:#e8a33d;}
 @media (min-width:700px){
   .hero-pic{aspect-ratio:auto; height:clamp(320px, 35vw, 500px); margin-bottom:34px;}
 }
+
+/* ---- שורת התמונות המובחרות בראש הגלריה (11.12.2026) ---- */
+.gallery.gallery-feature{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr); gap:16px; margin-bottom:16px;}
+.gallery-feature figure{margin:0; min-width:0; aspect-ratio:auto; height:clamp(300px, 34vw, 460px); overflow:hidden; border-radius:var(--radius, 14px);}
+.gallery-feature img{width:100%; height:100%; object-fit:cover; object-position:center 30%; display:block; cursor:zoom-in;}
+@media (max-width:700px){
+  .gallery.gallery-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; margin-bottom:10px;}
+  .gallery-feature figure.wide{grid-column:1 / -1; height:auto; aspect-ratio:3/2;}
+  .gallery-feature figure:not(.wide){height:auto; aspect-ratio:2/3;}
+}

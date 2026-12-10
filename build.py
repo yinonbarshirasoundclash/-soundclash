@@ -61,18 +61,19 @@ IMAGES = [   # צילומי ההופעה בתמונע, תל אביב (19.11.2026
 TV = "assets/img/tvfilm/"
 TVFILM_CREDIT = "צילום: ניצן טרגן"
 TVFILM_IMAGES = [   # (נתיב, תיאור, לאורך?)
-    (TV + "04188", "ניקול רודוי וינון בר שירה באולפן", False),
+    # שלוש התמונות שנעמה בחרה מהגלריה (11.12.2026): ראשונות בכל הגלריות
+    (TV + "04219", "ינון בר שירה וניקול רודוי רוקדים", False),
     (TV + "04326", "ניקול רודוי צוחקת מול המיקרופון", True),
+    (TV + "03748", "ניקול רודוי בשמלת ערב צהובה", True),
+    (TV + "04188", "ניקול רודוי וינון בר שירה באולפן", False),
     (TV + "04244", "ההרכב של סדרות נגד סרטים: ניקול רודוי, ינון בר שירה והנגנים", False),
     (TV + "04332", "ינון בר שירה שר מול המיקרופון", True),
-    (TV + "03748", "ניקול רודוי בשמלת ערב צהובה", True),
     (TV + "04283", "ולאד פוזיילוב עם הגיטרה החשמלית", True),
     (TV + "04196", "ניקול רודוי וינון בר שירה צוחקים", False),
     (TV + "03730", "ניקול רודוי רוקדת, תומר כהן בתופים מאחור", False),
     (TV + "04256", "ניקול רודוי, ינון בר שירה והלהקה, מקלות התופים באוויר", False),
     (TV + "03783", "ניקול רודוי מחייכת בפתח האולפן", True),
     (TV + "04043", "תומר כהן וינון בר שירה צוחקים מאחורי הקלעים", False),
-    (TV + "04219", "ינון בר שירה וניקול רודוי רוקדים", False),
     (TV + "04168", "עומר מתתיהו וולאד פוזיילוב באולפן", False),
     (TV + "03845", "ניקול רודוי ליד הקלידים", True),
     (TV + "04086", "ינון בר שירה מאחורי הקלעים", False),
@@ -100,8 +101,8 @@ HERO_EVENTS = TV + "04189"    # אירועי חברה (ינון, 10.12.2026: 418
 HERO_GOV = TV + "04192"       # רשויות
 HERO_CONTACT = TV + "04256"   # יצירת קשר: כל הלהקה, מקלות התופים באוויר (עבר מדף הבית, נעמה 11.12.2026)
 HERO_ABOUT = TV + "04083"     # אודות
-HERO_GALLERY = TV + "04199"   # גלריה: ניקול וינון על הספה, ניקול בחצי הגלוי
-HERO_IL = TV + "04212"        # מסיבה ישראלית: ניקול וינון על הספה, ניקול בחצי הגלוי (ינון, 10.12.2026)
+HERO_GALLERY = TV + "04326"   # גלריה: ניקול עומדת מול המיקרופון עם האוזניות (נעמה, 11.12.2026)
+HERO_IL = TV + "04219"        # מסיבה ישראלית: ינון רוקד וניקול צוחקת, פחות גלאם ויותר FUN (נעמה, 11.12.2026)
 IL_IMAGES = [TV + x for x in ("04219", "04326", "04196", "04332", "04256", "04237")]   # הפנים של המסיבה הישראלית: ניקול וינון
 
 def img(i, size=1600):
@@ -123,7 +124,7 @@ def og_of(i):
 HERO_IMG = TV + "04244"   # דף הבית: כל ההרכב, ניקול במרכז (נעמה, 11.12.2026)
 # נקודת החיתוך של כל תמונת פתיחה, כך שניקול וינון (או הלהקה) נכנסים שלמים גם בנייד וגם במחשב
 HERO_90 = "assets/img/tmuna/09122"   # ניינטיז: כל הלהקה עם רעות על הבמה בתמונע (תאורה ירוקה, רעות מחייכת), הדגלים והקהל. באותו סגנון של שאר העמודים (נעמה, 11.12.2026)
-HERO_POS = {HERO_90: "50% 25%", TV + "04188": "45% 30%", TV + "04256": "60% 30%", TV + "04244": "50% 32%", TV + "04212": "45% 40%", TV + "04189": "50% 35%"}
+HERO_POS = {HERO_90: "50% 25%", TV + "04326": "50% 30%", TV + "04219": "50% 30%", TV + "04188": "45% 30%", TV + "04256": "60% 30%", TV + "04244": "50% 32%", TV + "04212": "45% 40%", TV + "04189": "50% 35%"}
 OG = {k: f"{SITE_URL}/assets/img/og/{k}.jpg" for k in ("home", "tv-vs-film", "events", "israel", "shows")}
 
 VIDEOS = [
@@ -624,7 +625,14 @@ def video_section(vids, head="צפו בקרב מקרוב", eyebrow="בפעולה
   </div>
 </section>"""
 
-def gallery_section(imgs, head="תמונות מהבמה", eyebrow="גלריה", link_more=True, credit=None, lightbox=True, sec_id="gallery"):
+def gallery_section(imgs, head="תמונות מהבמה", eyebrow="גלריה", link_more=True, credit=None, lightbox=True, sec_id="gallery", featured=0):
+    # featured: כמה תמונות ראשונות מוצגות גדולות בשורה משלהן מעל הגלריה (נעמה, 11.12.2026)
+    feat = ""
+    if featured:
+        feat = '<div class="gallery gallery-feature">' + "".join(
+            '<figure class="reveal%s"><img src="%s" srcset="%s 800w, %s 1600w" sizes="(max-width:700px) 100vw, 640px" data-full="%s" alt="%s" loading="lazy"></figure>'
+            % ("" if c else " wide", img(u,800), img(u,800), img(u), img(u), html.escape(a)) for u, a, c in imgs[:featured]) + '</div>'
+        imgs = imgs[featured:]
     figs = "".join(
         '<figure class="reveal"><img src="%s" srcset="%s 800w, %s 1600w" sizes="(max-width:700px) 50vw, 400px" data-full="%s" alt="%s" loading="lazy" width="800" height="%d"></figure>' % (img(u,800), img(u,800), img(u), img(u), html.escape(a), 1200 if c else 533)
         for u, a, c in imgs)
@@ -640,7 +648,7 @@ def gallery_section(imgs, head="תמונות מהבמה", eyebrow="גלריה", 
     return f"""<section id="{sec_id}">
   <div class="wrap">
     <div class="section-head reveal"><div class="eyebrow">{eyebrow}</div><h2>{head}</h2></div>
-    <div class="gallery masonry">{figs}</div>
+    {feat}<div class="gallery masonry">{figs}</div>
     <p class="photo-credit">{credit or PHOTO_CREDIT}</p>
     {more}
   </div>
@@ -1491,7 +1499,7 @@ for f in FORMATS:
        + addons_block(only=N_ADDONS, texts=N_ADDON_TEXT, cta_href="contact.html").replace('<section id="addons">', '<section id="addons"><style>@media (min-width:900px){#addons .addons{grid-template-columns:repeat(3,1fr)}}</style>', 1) + nineties_packages_section()) if f["slug"] == "90s" else duel_block(d['side_a'], d['side_b'])}
 {mechanism_block(note=NOTE_SCREEN if f["slug"] == "screen" else NOTE_NO_SCREEN, head="ככה מוכרע הקרב")}
 {vids}
-{(screen_videos_section() + gallery_section(TVFILM_IMAGES[6:12], head="ההרכב של סדרות נגד סרטים", eyebrow="מהאולפן", credit=TVFILM_CREDIT)) if f["slug"] == "screen" else (il_phones_section() + gallery_section([t for t in TVFILM_IMAGES if t[0] in IL_IMAGES], head="ניקול, ינון והלהקה", eyebrow="הפנים של המסיבה", credit=TVFILM_CREDIT, sec_id="gallery-il") if f["slug"] == "israel" else gallery_section(IMAGES[3:6], head="תמונות מהבמה"))}
+{(screen_videos_section() + gallery_section(TVFILM_IMAGES[:3] + TVFILM_IMAGES[7:10], head="ההרכב של סדרות נגד סרטים", eyebrow="מהאולפן", credit=TVFILM_CREDIT)) if f["slug"] == "screen" else (il_phones_section() + gallery_section([t for t in TVFILM_IMAGES if t[0] in IL_IMAGES], head="ניקול, ינון והלהקה", eyebrow="הפנים של המסיבה", credit=TVFILM_CREDIT, sec_id="gallery-il") if f["slug"] == "israel" else gallery_section(IMAGES[3:6], head="תמונות מהבמה"))}
 {nineties_shows() if f["slug"] == "90s" else ""}
 {spec_block(spec, title="המפרט של המופע")}
 {il_faq_section() if f["slug"] == "israel" else (nineties_faq_section() if f["slug"] == "90s" else "")}
@@ -1550,7 +1558,7 @@ gallery_body = f"""
   </div>
 </section>
 
-{gallery_section(TVFILM_IMAGES, head="סדרות נגד סרטים", eyebrow="ניקול רודוי, ינון בר שירה והלהקה", link_more=False, credit=TVFILM_CREDIT, lightbox=False, sec_id="gallery-tvfilm")}
+{gallery_section(TVFILM_IMAGES, head="סדרות נגד סרטים", eyebrow="ניקול רודוי, ינון בר שירה והלהקה", link_more=False, credit=TVFILM_CREDIT, lightbox=False, sec_id="gallery-tvfilm", featured=3)}
 {gallery_section(IMAGES, head="ניינטיז", eyebrow="ארה״ב נגד בריטניה · תמונע, תל אביב", link_more=False)}
 {crowd_card(wrap=True)}
 {video_section(GALLERY_VIDEOS, head="וידאו מההופעות", eyebrow="וידאו", limit=3)}
