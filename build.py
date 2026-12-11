@@ -571,7 +571,7 @@ CREW = [  # עיגולי פנים מהסשן במצלול (10.12.2026). שמות
     ("tomer", "תומר כהן", "תופים", "Honeybee"),
 ]
 def crew_html():
-    return "".join(f'<li><img src="assets/img/tvfilm/face-{k}.webp" alt="{n}" loading="lazy" width="400" height="400">'
+    return "".join(f'<li><img src="assets/img/tvfilm/face-{k}.webp?v=2" alt="{n}" loading="lazy" width="400" height="400">'
                    f'<b>{n}</b><span>{r}{(" · " + x) if x else ""}</span></li>' for k, n, r, x in CREW)
 
 def voices_block(head="הקולות של סדרות נגד סרטים", eyebrow="על הבמה", crew=True, nicole=True, note="",
