@@ -884,8 +884,8 @@ CROWD_MP4 = "assets/video/crowd-wonderbar.mp4?v=1"
 CROWD_POSTER = "assets/video/crowd-wonderbar.jpg?v=1"
 VOTE_MP4 = "assets/video/vote-proof.mp4?v=1"     # 28 שניות: במה, הצבעה בטלפון, תוצאה, קהל (21.11.2026)
 VOTE_POSTER = "assets/video/vote-proof.jpg?v=1"
-TVVOTE_MP4 = "assets/video/tvfilm-vote.mp4?v=11"   # 41 שניות: סיבוב Fame מול Stayin' Alive, השירה מהאולפן במצלול, האפליקציה וקהל וונדרבר (13.12.2026)
-TVVOTE_POSTER = "assets/video/tvfilm-vote-studio.jpg?v=2"
+TVVOTE_MP4 = "assets/video/tvfilm-vote.mp4?v=12"   # 48 שניות: סיבוב Fame מול Stayin' Alive, השירה מהאולפן במצלול, האפליקציה וקהל וונדרבר (13.12.2026)
+TVVOTE_POSTER = "assets/video/tvfilm-vote-studio.jpg?v=3"
 def crowd_clip(src=None, poster=None, label="הקהל בוונדרבר, חיפה, ידיים וטלפונים באוויר"):
     """20 שניות מצילום טלפון בתוך הקהל, וונדרבר 5.9.2026. מתנגן בלי קול כשהוא על המסך.
     עם src אחר: אותו נגן לסרטון אנכי אחר (למשל סרטון ההצבעה)."""
@@ -936,8 +936,8 @@ def proof_pair(text, head="ככה נראה ערב של Soundclash", eyebrow="מ�
     </div>"""
     return f'<section class="crowd-sec"><div class="wrap">{card}</div></section>' if wrap else card
 
-IL_VOTE_MP4 = "assets/video/israeli-vote.mp4?v=5"   # 43 שניות: סיבוב "תותים" מול "לגור איתו", השירה מהאולפן במצלול, האפליקציה וקהל וונדרבר (13.12.2026)
-IL_VOTE_POSTER = "assets/video/israeli-vote-studio.jpg?v=1"
+IL_VOTE_MP4 = "assets/video/israeli-vote.mp4?v=6"   # 60 שניות: סיבוב "תותים" מול "לגור איתו", השירה מהאולפן במצלול, האפליקציה וקהל וונדרבר (13.12.2026)
+IL_VOTE_POSTER = "assets/video/israeli-vote-studio.jpg?v=2"
 def il_proof_pair(text, head="ככה נראה ערב של Soundclash", eyebrow="מהקהל", wrap=False):
     """כמו proof_pair, עם סרטון האפליקציה של המסיבה הישראלית (בלי מסך, הכול בטלפון)."""
     clips = f"""<div class="pair-clips">
