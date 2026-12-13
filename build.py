@@ -884,8 +884,8 @@ CROWD_MP4 = "assets/video/crowd-wonderbar.mp4?v=1"
 CROWD_POSTER = "assets/video/crowd-wonderbar.jpg?v=1"
 VOTE_MP4 = "assets/video/vote-proof.mp4?v=1"     # 28 שניות: במה, הצבעה בטלפון, תוצאה, קהל (21.11.2026)
 VOTE_POSTER = "assets/video/vote-proof.jpg?v=1"
-TVVOTE_MP4 = "assets/video/tvfilm-vote.mp4?v=9"   # 47 שניות: האפליקציה של סדרות נגד סרטים, הבמה והקהל (21.11.2026)
-TVVOTE_POSTER = "assets/video/tvfilm-vote.jpg?v=1"
+TVVOTE_MP4 = "assets/video/tvfilm-vote.mp4?v=10"   # 41 שניות: סיבוב Fame מול Stayin' Alive, השירה מהאולפן במצלול, האפליקציה וקהל וונדרבר (13.12.2026)
+TVVOTE_POSTER = "assets/video/tvfilm-vote-studio.jpg?v=1"
 def crowd_clip(src=None, poster=None, label="הקהל בוונדרבר, חיפה, ידיים וטלפונים באוויר"):
     """20 שניות מצילום טלפון בתוך הקהל, וונדרבר 5.9.2026. מתנגן בלי קול כשהוא על המסך.
     עם src אחר: אותו נגן לסרטון אנכי אחר (למשל סרטון ההצבעה)."""
@@ -918,13 +918,13 @@ def vote_card(text, head="הקהל מכריע מהטלפון", eyebrow="ככה �
 def tvfilm_vote_card(text, head="מהכניסה ועד ההכרעה", eyebrow="ככה זה עובד בסדרות נגד סרטים", wrap=False):
     """סרטון ההדגמה של סדרות נגד סרטים: האפליקציה בפעולה, מחוברת לבמה ולקהל. בא לפני הזוג, לא במקומו."""
     return crowd_card(head=head, text=text, eyebrow=eyebrow, wrap=wrap,
-        clip=crowd_clip(TVVOTE_MP4, TVVOTE_POSTER, "הדגמה: סורקים QR, הסרטונים על המסך, אימוג׳ים, הצבעה בטלפון וההכרעה, עם הלהקה והקהל"))
+        clip=crowd_clip(TVVOTE_MP4, TVVOTE_POSTER, "סיבוב שלם: Fame מול Stayin' Alive. סורקים QR, עובדה על כל שיר, תגובות על המסך, הצבעה בטלפון וההכרעה"))
 
 def proof_pair(text, head="ככה נראה ערב של Soundclash", eyebrow="מהקהל", wrap=False):
     """שני הסרטונים זה לצד זה: הקהל המתלהב מוונדרבר, וסרטון ההצבעה. לא אחד במקום השני (ינון, 21.11.2026)."""
     clips = f"""<div class="pair-clips">
         <div>{crowd_clip()}<small>הקהל בוונדרבר</small></div>
-        <div>{crowd_clip(TVVOTE_MP4, TVVOTE_POSTER, "הדגמה: סורקים QR, הסרטונים על המסך, אימוג׳ים, הצבעה בטלפון וההכרעה, עם הלהקה והקהל")}<small>ככה זה עובד</small></div>
+        <div>{crowd_clip(TVVOTE_MP4, TVVOTE_POSTER, "סיבוב שלם: Fame מול Stayin' Alive. סורקים QR, עובדה על כל שיר, תגובות על המסך, הצבעה בטלפון וההכרעה")}<small>ככה זה עובד</small></div>
       </div>"""
     card = f"""<div class="sx-crowd sx-pair reveal">
       {clips}
@@ -936,13 +936,13 @@ def proof_pair(text, head="ככה נראה ערב של Soundclash", eyebrow="מ�
     </div>"""
     return f'<section class="crowd-sec"><div class="wrap">{card}</div></section>' if wrap else card
 
-IL_VOTE_MP4 = "assets/video/israeli-vote.mp4?v=4"   # 47 שניות: האפליקציה של המסיבה הישראלית בטלפון, הבמה והקהל (24.11.2026)
-IL_VOTE_POSTER = "assets/video/israeli-vote.jpg?v=2"
+IL_VOTE_MP4 = "assets/video/israeli-vote.mp4?v=5"   # 43 שניות: סיבוב "תותים" מול "לגור איתו", השירה מהאולפן במצלול, האפליקציה וקהל וונדרבר (13.12.2026)
+IL_VOTE_POSTER = "assets/video/israeli-vote-studio.jpg?v=1"
 def il_proof_pair(text, head="ככה נראה ערב של Soundclash", eyebrow="מהקהל", wrap=False):
     """כמו proof_pair, עם סרטון האפליקציה של המסיבה הישראלית (בלי מסך, הכול בטלפון)."""
     clips = f"""<div class="pair-clips">
         <div>{crowd_clip()}<small>הקהל בוונדרבר</small></div>
-        <div>{crowd_clip(IL_VOTE_MP4, IL_VOTE_POSTER, "הדגמה: נכנסים מהטלפון, עובדה על כל שיר, אימוג׳ים, הצבעה וההכרעה, עם הלהקה והקהל")}<small>ככה זה עובד</small></div>
+        <div>{crowd_clip(IL_VOTE_MP4, IL_VOTE_POSTER, "סיבוב שלם: תותים מול לגור איתו. נכנסים מהטלפון, עובדה על כל שיר, המילים, הצבעה וההכרעה")}<small>ככה זה עובד</small></div>
       </div>"""
     card = f"""<div class="sx-crowd sx-pair reveal">
       {clips}
@@ -1518,7 +1518,7 @@ for f in FORMATS:
 
 {stats_bar(NINETIES_STATS if f["slug"] == "90s" else DEFAULT_STATS)}
 {proof_strip() if f["slug"] == "90s" else ""}
-{(DUELS_SECTION + voices_block() + proof_pair("משמאל, 20 שניות מתוך הקהל בהופעת הניינטיז בוונדרבר, חיפה. מימין, סדרות נגד סרטים מהכניסה ועד ההכרעה: סורקים QR, סרטון AI מקורי לכל שיר על המסך, אימוג׳ים, הצבעה בלחיצה והכרעה. האפליקציה אמיתית, הקהל בצילומים מהופעות הניינטיז, והתוצאה מתוך הדגמה. בסרטונים מופיעה הזמרת של מופע הניינטיז. בסדרות נגד סרטים שרה ניקול רודוי.", wrap=True) + addons_block()) if f["slug"] == "screen" else (ISRAEL_DUELS_SECTION + voices_block(head="הקולות של המסיבה הישראלית") + il_proof_pair("משמאל: הקהל בהופעת הניינטיז בוונדרבר. מימין: האפליקציה של המסיבה הישראלית, מהכניסה ועד ההכרעה. צילומי הבמה והקהל מהופעת הניינטיז, והתוצאה מתוך הדגמה.", wrap=True) + addons_block(only=IL_ADDONS, texts=IL_ADDON_TEXT, cta_href="contact.html").replace('<section id="addons">', '<section id="addons"><style>@media (min-width:900px){#addons .addons{grid-template-columns:repeat(3,1fr)}}</style>', 1) + il_packages_section()) if f["slug"] == "israel" else (duel_block(d['side_a'], d['side_b'], photos={"a": "09224", "b": "09296"}) + NINETIES_DUELS_SECTION
+{(DUELS_SECTION + voices_block() + proof_pair("משמאל, 20 שניות מתוך הקהל בהופעת הניינטיז בוונדרבר, חיפה. מימין, סיבוב שלם של סדרות נגד סרטים, Fame מול Stayin' Alive: סורקים QR בלי להוריד אפליקציה, עובדה על כל שיר, תגובות שעפות על המסך, הצבעה בלחיצה והכרעה. השירה מהאולפן, עם ניקול רודוי וינון בר שירה. האפליקציה אמיתית, והתוצאה מתוך הדגמה.", wrap=True) + addons_block()) if f["slug"] == "screen" else (ISRAEL_DUELS_SECTION + voices_block(head="הקולות של המסיבה הישראלית") + il_proof_pair("משמאל: הקהל בהופעת הניינטיז בוונדרבר. מימין: סיבוב שלם של המסיבה הישראלית, \"תותים\" מול \"לגור איתו\", מהכניסה ועד ההכרעה. השירה מהאולפן, עם ינון בר שירה וניקול רודוי. האפליקציה אמיתית, והתוצאה מתוך הדגמה.", wrap=True) + addons_block(only=IL_ADDONS, texts=IL_ADDON_TEXT, cta_href="contact.html").replace('<section id="addons">', '<section id="addons"><style>@media (min-width:900px){#addons .addons{grid-template-columns:repeat(3,1fr)}}</style>', 1) + il_packages_section()) if f["slug"] == "israel" else (duel_block(d['side_a'], d['side_b'], photos={"a": "09224", "b": "09296"}) + NINETIES_DUELS_SECTION
        + voices_block(head="הקולות של הניינטיז", lead=REUT_CARD, yinon_role="שירה וגיטרה אקוסטית", yinon_img=YINON_90_PHOTO, yinon_pos="center 20%")
        + nineties_app_card()
        + phones_section(N_PHONES, "בלי מסך ובלי להוריד אפליקציה: סורקים QR, ובטלפון של כל אחד יש סיפור על כל שיר, המילים, אימוג׳ים בזמן השירים, הצבעה ותוצאה.")
@@ -2031,7 +2031,7 @@ events_body = (events_body.replace("{WA}", ICON["wa"]).replace("{PH}", ICON["pho
                .replace("{ADDONS}", addons_block(head="מה עוד אפשר להוסיף לערב", sub="מוסיפים מה שמתאים לאירוע שלכם. כל התוספות מגיעות איתנו, בלי ספק נוסף לתאם.", cta=False))
                .replace("{CORP_WA}", html.escape(wa_link(CORP_WA_TEXT), quote=True)))
 events_body = events_body.replace("<!--DEMO-->", demo_video())
-events_body = events_body.replace("<!--CROWD-->", proof_pair("משמאל, 20 שניות מתוך הקהל בהופעת הניינטיז בוונדרבר, חיפה. מימין, סדרות נגד סרטים מהכניסה ועד ההכרעה: סורקים QR בלי להוריד אפליקציה, סרטון AI מקורי לכל שיר על המסך, אימוג׳ים, הצבעה בלחיצה והכרעה. האפליקציה אמיתית, הקהל בצילומים מהופעות הניינטיז, והתוצאה מתוך הדגמה. בסרטונים מופיעה הזמרת של מופע הניינטיז. בסדרות נגד סרטים שרה ניקול רודוי."))
+events_body = events_body.replace("<!--CROWD-->", proof_pair("משמאל, 20 שניות מתוך הקהל בהופעת הניינטיז בוונדרבר, חיפה. מימין, סיבוב שלם של סדרות נגד סרטים, Fame מול Stayin' Alive: סורקים QR בלי להוריד אפליקציה, עובדה על כל שיר, תגובות שעפות על המסך, הצבעה בלחיצה והכרעה. השירה מהאולפן, עם ניקול רודוי וינון בר שירה. האפליקציה אמיתית, והתוצאה מתוך הדגמה."))
 page("events.html", "Soundclash לאירועי חברה — קרב מוזיקלי שהעובדים מכריעים",
      "מופע קרב מוזיקלי חי לאירועי חברה וערבי גיבוש: סדרות נגד סרטים, שישה נגנים, סולן וסולנית, והעובדים מצביעים מהטלפון ומכריעים. להצעת מחיר: 054-6738192.",
      events_body, "events", theme="theme-screen", og_img=OG["events"])
