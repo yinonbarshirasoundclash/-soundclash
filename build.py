@@ -157,7 +157,7 @@ VIDEOS_NO_TRAILER = [v for v in VIDEOS if v[0] != TRAILER]
 GALLERY_VIDEOS = [VIDEOS[0], VIDEOS[2], VIDEOS[3]]
 # 13.12.2026 (ינון): הסרטון של סדרות נגד סרטים מאולפן מצלול (9.12) מחליף את הדגמת האפליקציה בשלושת המקומות.
 # 720p, כי GitHub חוסם קבצים מעל 100MB (גרסת 1080p שוקלת 112MB). לא קוראים לו "קליפ" ולא "הופעה".
-DEMO_MP4 = "assets/video/tv-vs-film-studio.mp4?v=1"
+DEMO_MP4 = "assets/video/tv-vs-film-studio.mp4?v=2"
 DEMO_POSTER = "assets/video/tv-vs-film-studio-poster.jpg?v=1"
 # הסרטון של המסיבה הישראלית מאותו יום צילום: "תותים" (ינון) ואז "לגור איתו" (ניקול). בראש israel.html ו-authorities.html
 IL_STUDIO_MP4 = "assets/video/israeli-party-studio.mp4?v=1"
