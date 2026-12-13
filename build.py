@@ -155,8 +155,13 @@ ASSET_V = _h.sha1(open("assets/css/site.css","rb").read() + open("assets/js/site
 VIDEOS_NO_TRAILER = [v for v in VIDEOS if v[0] != TRAILER]
 # בגלריה: הטריילר של הניינטיז (הסרטון החזק מהבמה) במקום "אז מה זה Soundclash?", ואחריו שני סרטוני ההצבעה (ינון, 24.11.2026)
 GALLERY_VIDEOS = [VIDEOS[0], VIDEOS[2], VIDEOS[3]]
-DEMO_MP4 = "assets/video/tv-vs-film-demo.mp4?v=9"
-DEMO_POSTER = "assets/video/tv-vs-film-demo-poster.webp?v=9"
+# 13.12.2026 (ינון): הסרטון של סדרות נגד סרטים מאולפן מצלול (9.12) מחליף את הדגמת האפליקציה בשלושת המקומות.
+# 720p, כי GitHub חוסם קבצים מעל 100MB (גרסת 1080p שוקלת 112MB). לא קוראים לו "קליפ" ולא "הופעה".
+DEMO_MP4 = "assets/video/tv-vs-film-studio.mp4?v=1"
+DEMO_POSTER = "assets/video/tv-vs-film-studio-poster.jpg?v=1"
+# הסרטון של המסיבה הישראלית מאותו יום צילום: "תותים" (ינון) ואז "לגור איתו" (ניקול). בראש israel.html ו-authorities.html
+IL_STUDIO_MP4 = "assets/video/israeli-party-studio.mp4?v=1"
+IL_STUDIO_POSTER = "assets/video/israeli-party-studio-poster.jpg?v=1"
 # תמונת רקע בלי דגלים לעמודי סדרות נגד סרטים: פריים מסרטוני ה-AI של המופע (ינון, 14.11.2026)
 HERO_SCREEN = "assets/img/hero-tv-vs-film.jpg"
 SCREEN_CLIPS = [  # (קובץ בלי סיומת, צד, מקור)
@@ -190,19 +195,25 @@ def screen_videos_section():
   </div>
 </section>"""
 
-DEMO_CAPTION = "הדגמה: סיבוב מסיבת הריקודים, Bad Romance מול It's Raining Men, על המסך ובטלפון"
-DEMO_CAPTION_HTML = ("הדגמה: סיבוב מסיבת הריקודים, <bdi dir=\"ltr\">Bad Romance</bdi> מול "
-                     "<bdi dir=\"ltr\">It's Raining Men</bdi>, על המסך ובטלפון")
+DEMO_CAPTION = "ניקול רודוי, ינון בר שירה והלהקה: Fame, Eye of the Tiger, Stayin' Alive, Bad Romance, לגור איתו ו-I'll Be There for You"
+DEMO_CAPTION_HTML = ("ניקול רודוי, ינון בר שירה והלהקה: <bdi dir=\"ltr\">Fame</bdi>, <bdi dir=\"ltr\">Eye of the Tiger</bdi>, "
+                     "<bdi dir=\"ltr\">Stayin' Alive</bdi>, <bdi dir=\"ltr\">Bad Romance</bdi>, \"לגור איתו\" ו-<bdi dir=\"ltr\">I'll Be There for You</bdi>")
+IL_STUDIO_CAPTION = "ינון בר שירה וניקול רודוי: תותים (צד הניינטיז) ולגור איתו (צד ה-70–80)"
+IL_STUDIO_CAPTION_HTML = "ינון בר שירה וניקול רודוי: \"תותים\" (צד הניינטיז) ו\"לגור איתו\" (צד ה-<bdi dir=\"ltr\">70–80</bdi>)"
 
-def demo_video(cls="hero-video", caption=DEMO_CAPTION, caption_html=DEMO_CAPTION_HTML):
+def demo_video(cls="hero-video", caption=DEMO_CAPTION, caption_html=DEMO_CAPTION_HTML, src=None, poster=None):
+    src = src or DEMO_MP4; poster = poster or DEMO_POSTER
     return f"""<figure class="{cls} demo-video">
-      <video src="{DEMO_MP4}" poster="{DEMO_POSTER}" autoplay muted loop playsinline preload="metadata"
+      <video src="{src}" poster="{poster}" autoplay muted loop playsinline preload="metadata"
         aria-label="{caption}"></video>
       <button type="button" class="demo-sound" aria-pressed="false" aria-label="הפעלת סאונד">
         <span class="on">🔊 עם סאונד</span><span class="off">🔇 בלי סאונד</span></button>
       <button type="button" class="demo-full" aria-label="צפייה במסך מלא, עם סאונד">⛶ מסך מלא</button>
     </figure>
     <p class="demo-cap">{caption_html}</p>"""
+
+def il_studio_video():
+    return demo_video(caption=IL_STUDIO_CAPTION, caption_html=IL_STUDIO_CAPTION_HTML, src=IL_STUDIO_MP4, poster=IL_STUDIO_POSTER)
 
 def yt_lite(vid, title):
     """תמונה וכפתור במקום נגן יוטיוב. הנגן נטען רק בלחיצה (site.js), כדי שהעמוד לא יהיה כבד בטלפון (ליה, 24.11.2026)."""
@@ -1492,7 +1503,7 @@ for f in FORMATS:
     <h1 class="as-h2">{d['sub']}</h1>
     <p class="lede">{d['lede']}</p>
     <p class="status-line">{f.get('status', '')}</p>
-    {trailer_video() if f["live"] else (demo_video() if f["slug"] == "screen" else "")}
+    {trailer_video() if f["live"] else (demo_video() if f["slug"] == "screen" else (il_studio_video() if f["slug"] == "israel" else ""))}
     <div class="cta-row center">
       <a class="btn btn-solid" href="tel:{PHONE_TEL}">{ICON["phone"]} להזמנת המופע</a>
       <a class="btn btn-wa hide-m" href="{wa_link('היי, אשמח לפרטים על ' + f['name'] + ' לאירוע שלנו.')}" target="_blank" rel="noopener">{ICON["wa"]} וואטסאפ</a>
@@ -1507,7 +1518,7 @@ for f in FORMATS:
 
 {stats_bar(NINETIES_STATS if f["slug"] == "90s" else DEFAULT_STATS)}
 {proof_strip() if f["slug"] == "90s" else ""}
-{(DUELS_SECTION + voices_block() + proof_pair("משמאל, 20 שניות מתוך הקהל בהופעת הניינטיז בוונדרבר, חיפה. מימין, סדרות נגד סרטים מהכניסה ועד ההכרעה: סורקים QR, סרטון AI מקורי לכל שיר על המסך, אימוג׳ים, הצבעה בלחיצה והכרעה. האפליקציה אמיתית, הקהל בצילומים מהופעות הניינטיז, והתוצאה מתוך הדגמה. בסרטונים מופיעה הזמרת של מופע הניינטיז. בסדרות נגד סרטים שרה ניקול רודוי. קליפ מצולם של סדרות נגד סרטים, עם ניקול והלהקה, יעלה לכאן באמצע דצמבר.", wrap=True) + addons_block()) if f["slug"] == "screen" else (ISRAEL_DUELS_SECTION + voices_block(head="הקולות של המסיבה הישראלית") + il_proof_pair("משמאל: הקהל בהופעת הניינטיז בוונדרבר. מימין: האפליקציה של המסיבה הישראלית, מהכניסה ועד ההכרעה. צילומי הבמה והקהל מהופעת הניינטיז, והתוצאה מתוך הדגמה.", wrap=True) + addons_block(only=IL_ADDONS, texts=IL_ADDON_TEXT, cta_href="contact.html").replace('<section id="addons">', '<section id="addons"><style>@media (min-width:900px){#addons .addons{grid-template-columns:repeat(3,1fr)}}</style>', 1) + il_packages_section()) if f["slug"] == "israel" else (duel_block(d['side_a'], d['side_b'], photos={"a": "09224", "b": "09296"}) + NINETIES_DUELS_SECTION
+{(DUELS_SECTION + voices_block() + proof_pair("משמאל, 20 שניות מתוך הקהל בהופעת הניינטיז בוונדרבר, חיפה. מימין, סדרות נגד סרטים מהכניסה ועד ההכרעה: סורקים QR, סרטון AI מקורי לכל שיר על המסך, אימוג׳ים, הצבעה בלחיצה והכרעה. האפליקציה אמיתית, הקהל בצילומים מהופעות הניינטיז, והתוצאה מתוך הדגמה. בסרטונים מופיעה הזמרת של מופע הניינטיז. בסדרות נגד סרטים שרה ניקול רודוי.", wrap=True) + addons_block()) if f["slug"] == "screen" else (ISRAEL_DUELS_SECTION + voices_block(head="הקולות של המסיבה הישראלית") + il_proof_pair("משמאל: הקהל בהופעת הניינטיז בוונדרבר. מימין: האפליקציה של המסיבה הישראלית, מהכניסה ועד ההכרעה. צילומי הבמה והקהל מהופעת הניינטיז, והתוצאה מתוך הדגמה.", wrap=True) + addons_block(only=IL_ADDONS, texts=IL_ADDON_TEXT, cta_href="contact.html").replace('<section id="addons">', '<section id="addons"><style>@media (min-width:900px){#addons .addons{grid-template-columns:repeat(3,1fr)}}</style>', 1) + il_packages_section()) if f["slug"] == "israel" else (duel_block(d['side_a'], d['side_b'], photos={"a": "09224", "b": "09296"}) + NINETIES_DUELS_SECTION
        + voices_block(head="הקולות של הניינטיז", lead=REUT_CARD, yinon_role="שירה וגיטרה אקוסטית", yinon_img=YINON_90_PHOTO, yinon_pos="center 20%")
        + nineties_app_card()
        + phones_section(N_PHONES, "בלי מסך ובלי להוריד אפליקציה: סורקים QR, ובטלפון של כל אחד יש סיפור על כל שיר, המילים, אימוג׳ים בזמן השירים, הצבעה ותוצאה.")
@@ -2079,6 +2090,7 @@ gov_body = f"""
     <h1 class="as-h2">קרב מוזיקלי שהתושבים מכריעים</h1>
     <p class="lede">שישה נגנים, סולן וסולנית, להיטים שכל הקהל מכיר, וכל אחד מצביע מהטלפון בין שני צדדים. לבמת חוץ, לחגים, לערבי קהילה ולהיכל התרבות. ובסוף הערב יש לכם מספר אמיתי: כמה תושבים השתתפו.</p>
     <p class="status-line">מחיר השקה עד 31.3.2027 · בלי תוספת על חגים</p>
+    {il_studio_video()}
     <div class="cta-row center">
       <a class="btn btn-solid" href="tel:{PHONE_TEL}">{ICON["phone"]} {PHONE_MAIN}</a>
       <a class="btn btn-wa" href="{html.escape(wa_link(GOV_WA_TEXT), quote=True)}" target="_blank" rel="noopener">{ICON["wa"]} וואטסאפ</a>
