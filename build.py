@@ -942,7 +942,7 @@ def proof_pair(text, head="ככה נראה ערב של Soundclash", eyebrow="מ�
 IL_VOTE_MP4 = "assets/video/israeli-vote.mp4?v=6"   # 60 שניות: סיבוב "תותים" מול "לגור איתו", השירה מהאולפן במצלול, האפליקציה וקהל וונדרבר (13.12.2026)
 IL_VOTE_POSTER = "assets/video/israeli-vote-studio.jpg?v=2"
 
-def app_feature(show="tv"):
+def app_feature(show="tv", eyebrow="ככה זה עובד", head="סיבוב שלם, שיר מול שיר"):
     """סרטון האפליקציה ("ככה זה עובד") במקום השני בחשיבות, מיד אחרי הסרטון מהאולפן (נעמה, 13.12.2026)."""
     if show == "tv":
         src, poster = TVVOTE_MP4, TVVOTE_POSTER
@@ -967,8 +967,8 @@ def app_feature(show="tv"):
   <div class="sx-crowd app-card reveal">
     {crowd_clip(src, poster, label)}
     <div>
-      <div class="eyebrow">ככה זה עובד</div>
-      <h2>סיבוב שלם, שיר מול שיר</h2>
+      <div class="eyebrow">{eyebrow}</div>
+      <h2>{head}</h2>
       <p class="app-lead">{lead}</p>
       <ol class="app-steps">{lis}</ol>
       <p class="app-note">{note}</p>
@@ -1331,6 +1331,7 @@ home_body = f"""
   </div>
 </section>
 
+{app_feature("tv", eyebrow="למה זה לא עוד להקת קאברים", head="הקהל מכריע, מהטלפון")}
 {stats_bar(DEFAULT_STATS)}
 {proof_strip()}
 {formats_index()}
