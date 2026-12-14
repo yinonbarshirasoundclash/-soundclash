@@ -141,7 +141,8 @@ GALLERY_SKIP = {TV + i for i in ("04268", "04277", "04269", "04193", "04199", "0
 HERO_POS = {HERO_90: "50% 25%", TV + "03739": "50% 25%", TV + "04326": "50% 30%", TV + "04219": "50% 30%", TV + "04188": "45% 30%", TV + "04255": "52% 32%", TV + "04244": "50% 32%", TV + "04212": "45% 40%", TV + "04189": "50% 35%"}
 OG = {k: f"{SITE_URL}/assets/img/og/{k}.jpg" for k in ("home", "tv-vs-film", "events", "israel", "shows")}
 # תמונות השיתוף: פריימים מהסרטון באולפן, הלהקה מנגנת (ינון, 14.12). שם קובץ חדש כדי שפייסבוק ווואטסאפ לא יציגו את הישנה מהקאש
-OG.update({k: f"{SITE_URL}/assets/img/og/{k}-band.jpg" for k in ("home", "tv-vs-film", "events", "israel")})
+OG.update({k: f"{SITE_URL}/assets/img/og/{k}-band.jpg" for k in ("israel",)})
+OG.update({k: f"{SITE_URL}/assets/img/og/{k}-band2.jpg" for k in ("home", "tv-vs-film", "events")})   # הבחירה של ינון מ-14.12: בית 2, סדרות נגד סרטים 1, אירועי חברה 4
 
 VIDEOS = [
     ("6XJsn9DJnxg", "הקהל בטירוף"),
