@@ -269,6 +269,7 @@ window.SC_CONFIG = {
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (window.fbq) window.fbq("track", "Lead");
       var id = (window.SC_CONFIG.formspreeId || "").trim();
 
       /* אין מזהה Formspree — נופלים לוואטסאפ, שתמיד עובד */

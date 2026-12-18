@@ -387,7 +387,7 @@ def footer(p=""):
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">© {datetime.date.today().year} <span class="latin">SOUNDCLASH</span> · כל הזכויות שמורות · <a class="footer-crew" href="{p}live/admin/">כניסת להקה</a></div>
+    <div class="footer-bottom">© {datetime.date.today().year} <span class="latin">SOUNDCLASH</span> · כל הזכויות שמורות · <a href="{p}privacy.html">פרטיות</a> · <a class="footer-crew" href="{p}live/admin/">כניסת להקה</a></div>
   </div>
 </footer>
 <a class="wa-float" href="{wa_link()}" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ">{ICON["wa"]}</a>"""
@@ -399,6 +399,16 @@ def mbar(active):
     return (f'<nav class="mbar" aria-label="פעולות מהירות">'
             f'<a class="m-wa" href="{wa_link()}" target="_blank" rel="noopener">{ICON["wa"]} וואטסאפ</a>'
             f'<a class="m-call" href="tel:{PHONE_TEL}">{ICON["phone"]} חיוג</a>{main}</nav>')
+
+# ---- פיקסל של מטא (Soundclash Pixel, 984550894120789) ----
+# אותו פיקסל שכבר מותקן בעמודי הכרטיסים של גולה. כאן הוא סופר ביקורים בעמודים,
+# ולחיצות על וואטסאפ וחיוג כאירוע Contact. שליחת הטופס נספרת כ-Lead ב-site.js.
+META_PIXEL_ID = "984550894120789"
+META_PIXEL = """<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','%s');fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(h.indexOf('wa.me')>-1||h.indexOf('whatsapp.com')>-1){fbq('track','Contact',{method:'whatsapp'});}else if(h.indexOf('tel:')===0){fbq('track','Contact',{method:'phone'});}},true);
+</script>""" % META_PIXEL_ID
 
 def page(filename, title, description, body, active, theme="theme-90", og_img=None, jsonld="", noindex=False):
     og_img = og_img or OG["home"]
@@ -426,6 +436,7 @@ def page(filename, title, description, body, active, theme="theme-90", og_img=No
 <link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css?v={ASSET_V}">
 {jsonld}
+{META_PIXEL}
 </head>
 <body class="{theme}">
 {nav(active)}
@@ -2177,6 +2188,21 @@ gov_body = f"""
 page("authorities.html", "Soundclash לרשויות ומחלקות תרבות — קרב מוזיקלי שהתושבים מכריעים",
      "מופע קרב מוזיקלי חי לרשויות, מועצות ומחלקות תרבות: מסיבה ישראלית, סדרות נגד סרטים וניינטיז. שישה נגנים, והתושבים מצביעים מהטלפון. לבמת חוץ, לחגים ולהיכל. 054-6738192.",
      gov_body, "authorities", theme="theme-il", og_img=OG["israel"])
+
+# ---- מדיניות פרטיות (נדרשת מאז שיש באתר פיקסל של מטא, 18.12.2026) ----
+privacy_body = f"""
+<section class="section"><div class="wrap narrow" style="max-width:760px">
+<h1>פרטיות</h1>
+<p>האתר משתמש בפיקסל של מטא (פייסבוק ואינסטגרם). הפיקסל רושם באילו עמודים ביקרתם ואם לחצתם על כפתור הוואטסאפ או החיוג. בעזרתו אנחנו מודדים אם הפרסום שלנו עובד, ויכולים להציג את המודעות שלנו גם למי שכבר ביקר באתר.</p>
+<p>הפיקסל לא אוסף את השם, הטלפון או תוכן ההודעה שלכם. מה שכתבתם בטופס ההזמנה נשלח אלינו ישירות בוואטסאפ, ולא נשמר באתר.</p>
+<p>אם אתם לא רוצים לראות מודעות שמבוססות על הביקור באתר, אפשר לשנות את זה בהגדרות המודעות בחשבון הפייסבוק או האינסטגרם שלכם, או לחסום עוגיות של צד שלישי בדפדפן.</p>
+<p>שאלות על פרטיות: <a href="tel:{PHONE_TEL}">{PHONE_MAIN}</a> (ינון), או <a href="{wa_link()}" target="_blank" rel="noopener">בוואטסאפ</a>.</p>
+<p style="color:var(--dim);font-size:14px">עודכן בדצמבר 2026</p>
+</div></section>
+"""
+page("privacy.html", "פרטיות — Soundclash",
+     "איך האתר של Soundclash משתמש בפיקסל של מטא, ומה לא נאסף.",
+     privacy_body, "privacy")
 
 # Y2K הוקפא (10.2026): הכתובת הישנה מפנה לדף הקרב הישראלי, כדי שקישורים ישנים לא יישברו
 with open(os.path.join(OUT, "y2k.html"), "w", encoding="utf-8") as fh:
