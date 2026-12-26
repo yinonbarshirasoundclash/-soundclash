@@ -7,12 +7,11 @@
 
 /* ---- הגדרות מרכזיות. זה המקום היחיד שצריך לערוך. ---- */
 window.SC_CONFIG = {
-  /* מזהה Formspree לטופס יצירת הקשר.
-     איך משיגים: נרשמים חינם ב-https://formspree.io עם Stageart.pnima@gmail.com,
-     יוצרים טופס חדש, ומעתיקים לכאן את המזהה מתוך הכתובת שהם נותנים
-     (למשל https://formspree.io/f/xayzbqwe  →  המזהה הוא xayzbqwe).
-     כל עוד השדה ריק, הטופס נופל אוטומטית לשליחה דרך וואטסאפ. */
-  formspreeId: "",
+  /* לאן נשלח טופס ההזמנה במייל (דרך FormSubmit, בלי חשבון).
+     בשליחה הראשונה FormSubmit שולח לכתובת הזו מייל "Activate Form",
+     וצריך ללחוץ בו פעם אחת. עד אז, ואם השליחה נכשלת, הטופס מציע וואטסאפ.
+     אם השדה ריק, הטופס נופל ישר לוואטסאפ כמו קודם. */
+  formEmail: "stageart.pnima@gmail.com",
 
   whatsapp: "972546738192",
   phone:    "0546738192"
@@ -267,39 +266,70 @@ window.SC_CONFIG = {
       form.addEventListener("change", syncWa);
     }
 
+    function waLinkHtml(label) {
+      return '<a href="https://wa.me/' + window.SC_CONFIG.whatsapp + "?text=" + encodeURIComponent(buildWaText()) +
+        '" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">' + label + "</a>";
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (window.fbq) window.fbq("track", "Lead");
-      var id = (window.SC_CONFIG.formspreeId || "").trim();
+      var d = new FormData(form);
 
-      /* אין מזהה Formspree — נופלים לוואטסאפ, שתמיד עובד */
-      if (!id) {
+      /* מלכודת לבוטים: שדה נסתר שאדם לא ממלא */
+      if (d.get("_honey")) { form.reset(); return; }
+
+      if (window.fbq) window.fbq("track", "Lead");
+      var to = (window.SC_CONFIG.formEmail || "").trim();
+
+      /* אין כתובת מייל — נופלים לוואטסאפ, שתמיד עובד */
+      if (!to) {
         window.open("https://wa.me/" + window.SC_CONFIG.whatsapp + "?text=" + encodeURIComponent(buildWaText()), "_blank", "noopener");
         msg.setAttribute("data-state", "ok");
         msg.textContent = "נפתח לך וואטסאפ עם כל הפרטים — רק ללחוץ שליחה.";
         return;
       }
 
+      var payload = {
+        "שם": d.get("name") || "",
+        "טלפון": d.get("phone") || "",
+        "אימייל": d.get("email") || "",
+        "גוף / מקום": d.get("org") || "",
+        "סוג האירוע": d.get("type") || "",
+        "המופע שמעניין": d.get("format") || "",
+        "תאריך משוער": d.get("date") || "",
+        "גודל קהל": d.get("size") || "",
+        "הערות": d.get("message") || "",
+        "נשלח מהעמוד": location.pathname,
+        _subject: "פנייה חדשה מהאתר: " + (d.get("type") || "") + (d.get("org") ? " · " + d.get("org") : ""),
+        _template: "table",
+        _captcha: "false"
+      };
+      if (d.get("email")) payload._replyto = d.get("email");
+
       var btn = form.querySelector('button[type="submit"]');
       var original = btn.textContent;
       btn.disabled = true; btn.textContent = "שולח…";
 
-      fetch("https://formspree.io/f/" + id, {
+      fetch("https://formsubmit.co/ajax/" + encodeURIComponent(to), {
         method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" }
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
       })
-        .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          var sent = res.ok && res.j && (res.j.success === true || res.j.success === "true");
+          if (!sent) throw new Error((res.j && res.j.message) || "not sent");
+          var waText = buildWaText();
           form.reset();
           msg.setAttribute("data-state", "ok");
-          msg.textContent = "הפנייה נשלחה. נחזור אליך בהקדם — ואם זה דחוף, אפשר גם בטלפון " + window.SC_CONFIG.phone + ".";
+          msg.innerHTML = "הפנייה נשלחה, ונחזור אליך בהקדם. רוצים תשובה מהירה? אפשר גם " +
+            '<a href="https://wa.me/' + window.SC_CONFIG.whatsapp + "?text=" + encodeURIComponent(waText) +
+            '" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">בוואטסאפ</a>, או בטלפון ' +
+            window.SC_CONFIG.phone + ".";
         })
         .catch(function () {
           msg.setAttribute("data-state", "err");
-          msg.innerHTML = 'השליחה נכשלה. אפשר לשלוח את אותם פרטים ישירות ב<a href="https://wa.me/' +
-            window.SC_CONFIG.whatsapp + "?text=" + encodeURIComponent(buildWaText()) +
-            '" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">וואטסאפ</a>.';
+          msg.innerHTML = "השליחה לא הצליחה. אפשר לשלוח את אותם פרטים ישירות ב" + waLinkHtml("וואטסאפ") + ".";
         })
         .finally(function () { btn.disabled = false; btn.textContent = original; });
     });
