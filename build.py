@@ -1767,6 +1767,7 @@ contact_body = f"""
         ארבעה שדות חובה בלבד. כל השאר עוזר לנו לחזור אליכם עם תשובה מדויקת כבר בפנייה הראשונה.</p>
 
       <form data-contact-form>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="field-row">
           <div class="field">
             <label for="f-name">שם מלא <span class="req">*</span></label>
@@ -2194,7 +2195,7 @@ privacy_body = f"""
 <section class="section"><div class="wrap narrow" style="max-width:760px">
 <h1>פרטיות</h1>
 <p>האתר משתמש בפיקסל של מטא (פייסבוק ואינסטגרם). הפיקסל רושם באילו עמודים ביקרתם ואם לחצתם על כפתור הוואטסאפ או החיוג. בעזרתו אנחנו מודדים אם הפרסום שלנו עובד, ויכולים להציג את המודעות שלנו גם למי שכבר ביקר באתר.</p>
-<p>הפיקסל לא אוסף את השם, הטלפון או תוכן ההודעה שלכם. מה שכתבתם בטופס ההזמנה נשלח אלינו ישירות בוואטסאפ, ולא נשמר באתר.</p>
+<p>הפיקסל לא אוסף את השם, הטלפון או תוכן ההודעה שלכם. מה שכתבתם בטופס ההזמנה נשלח אלינו במייל, דרך השירות FormSubmit, או בוואטסאפ אם בחרתם בו. הוא לא נשמר באתר.</p>
 <p>אם אתם לא רוצים לראות מודעות שמבוססות על הביקור באתר, אפשר לשנות את זה בהגדרות המודעות בחשבון הפייסבוק או האינסטגרם שלכם, או לחסום עוגיות של צד שלישי בדפדפן.</p>
 <p>שאלות על פרטיות: <a href="tel:{PHONE_TEL}">{PHONE_MAIN}</a> (ינון), או <a href="{wa_link()}" target="_blank" rel="noopener">בוואטסאפ</a>.</p>
 <p style="color:var(--dim);font-size:14px">עודכן בדצמבר 2026</p>
