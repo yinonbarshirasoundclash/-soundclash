@@ -1872,6 +1872,7 @@ events_body = r"""<section class="hero hero-corp">
     <img class="hero-logo" src="assets/img/logo-tv-vs-film.webp" width="680" height="792" alt="Soundclash סדרות נגד סרטים">
     <h1 class="as-h2">סדרות נגד סרטים. והעובדים מכריעים.</h1>
     <p class="lede">מופע קרב מוזיקלי חי: שישה נגנים, סולן וסולנית, <b>השירים מהסדרות</b> מול <span class="b-side">השירים מהסרטים</span> שכולם בחדר גדלו עליהם. כל עובד מצביע מהטלפון, התוצאה עולה למסך בזמן אמת, ובסוף הערב מוכרז מנצח. ואפשר להפוך את זה לערב שלם, עם תוספות שאנחנו מביאים.</p>
+    <!--HERODEMO-->
     <div class="cta-row center">
       <a class="btn btn-solid" href="#quote">לקבלת הצעת מחיר</a>
       <a class="btn btn-outline" href="#addons">לבניית הערב</a>
@@ -1880,6 +1881,8 @@ events_body = r"""<section class="hero hero-corp">
     </div>
   </div>
 </section>
+
+<!--APPFEAT-->
 
 <div class="stats"><div class="wrap"><div class="stat"><div class="num latin">6</div><div class="lbl">על הבמה, עם סולן וסולנית</div></div><div class="stat"><div class="num latin">20</div><div class="lbl">להיטים שכולם מכירים</div></div><div class="stat"><div class="num latin">10</div><div class="lbl">סיבובים</div></div><div class="stat"><div class="num latin">90</div><div class="lbl">דקות, או גרסה של 45</div></div><div class="stat"><div class="num latin">APP</div><div class="lbl">הצבעה מהטלפון</div></div></div></div>
 
@@ -1971,7 +1974,6 @@ events_body = r"""<section class="hero hero-corp">
       <div class="eyebrow">על המסך ובטלפון</div>
       <h2>ככה זה נראה באולם</h2>
     </div>
-    <div class="mt-32"><!--DEMO--></div>
     <div class="mt-32"><!--SVIDS--></div>
     <p class="center mt-32" style="color:var(--text-dim)">על המסך: סרטון אווירה מקורי לכל שיר. שלוש דוגמאות מתוך עשרים שיצרנו למופע.</p>
   </div>
@@ -2085,7 +2087,7 @@ events_body = (events_body.replace("{WA}", ICON["wa"]).replace("{PH}", ICON["pho
                .replace("{VOICES}", voices_block(head="מי על הבמה", eyebrow="הנבחרת"))
                .replace("{ADDONS}", addons_block(head="מה עוד אפשר להוסיף לערב", sub="מוסיפים מה שמתאים לאירוע שלכם. כל התוספות מגיעות איתנו, בלי ספק נוסף לתאם.", cta=False))
                .replace("{CORP_WA}", html.escape(wa_link(CORP_WA_TEXT), quote=True)))
-events_body = events_body.replace("<!--DEMO-->", demo_video() + "</div></div></section>" + app_feature("tv") + "<section><div class=\"wrap\"><div>")
+events_body = events_body.replace("<!--HERODEMO-->", demo_video()).replace("<!--APPFEAT-->", app_feature("tv"))
 events_body = events_body.replace("<!--CROWD-->", proof_pair("משמאל, 20 שניות מתוך הקהל בהופעת הניינטיז בוונדרבר, חיפה. מימין, סיבוב שלם של סדרות נגד סרטים, Fame מול Stayin' Alive: סורקים QR בלי להוריד אפליקציה, עובדה על כל שיר, תגובות שעפות על המסך, הצבעה בלחיצה והכרעה. השירה מהאולפן, עם ניקול רודוי וינון בר שירה. האפליקציה אמיתית, והתוצאה מתוך הדגמה."))
 page("events.html", "Soundclash לאירועי חברה — קרב מוזיקלי שהעובדים מכריעים",
      "מופע קרב מוזיקלי חי לאירועי חברה וערבי גיבוש: סדרות נגד סרטים, שישה נגנים, סולן וסולנית, והעובדים מצביעים מהטלפון ומכריעים. להצעת מחיר: 054-6738192.",
