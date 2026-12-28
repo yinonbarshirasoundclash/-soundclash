@@ -259,6 +259,24 @@
       const star = (x, y, s, col) => { c.save(); c.translate(x, y); c.fillStyle = col; c.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, d = i % 2 ? s * .42 : s; c.lineTo(Math.cos(a) * d, Math.sin(a) * d); } c.fill(); c.restore(); glow(c, x, y, s * 2.2, col, .5); };
       star(W * .5, H * .3, 70, "#ffe14d"); star(W * .2, H * .2, 30, "#ff5ec8"); star(W * .82, H * .24, 38, "#5de0ff");
     },
+    hotstuff(c, r) { // steel-town night: a glowing furnace, sparks like confetti, and a mirror ball over the factory floor
+      fill(c, lin(c, 0, 0, 0, H, [[0, "#1a0508"], [.55, "#5e120c"], [1, "#1c0706"]]));
+      glow(c, W * .5, H * .78, 430, "rgba(255,110,30,.75)"); glow(c, W * .5, H * .8, 200, "rgba(255,220,140,.85)");
+      c.fillStyle = "#12060a"; [[.05, .3, 34], [.16, .4, 28], [.84, .34, 32], [.94, .44, 26]].forEach(([x, y, w]) => c.fillRect(W * x - w / 2, H * y, w, H));
+      poly(c, [[0, H * .66], [W * .1, H * .56], [W * .1, H * .64], [W * .2, H * .54], [W * .2, H * .62], [W * .3, H * .52], [W * .3, H], [0, H]], "#12060a");
+      poly(c, [[W, H * .66], [W * .9, H * .56], [W * .9, H * .64], [W * .8, H * .54], [W * .8, H * .62], [W * .7, H * .52], [W * .7, H], [W, H]], "#12060a");
+      c.fillStyle = lin(c, 0, H * .86, 0, H, [[0, "#3a120c"], [1, "#0c0405"]]); c.fillRect(0, H * .88, W, H * .12);
+      const bx = W / 2, by = H * .27, br = 74;
+      for (let i = 0; i < 7; i++) beam(c, bx, by, Math.PI * (.14 + i * .12), .035, 620, i % 2 ? "#ff5a3d" : "#ffcf6b", .3);
+      c.fillStyle = "#7a5a4a"; c.fillRect(bx - 1.5, 0, 3, by - br);
+      c.save(); c.beginPath(); c.arc(bx, by, br, 0, 7); c.clip();
+      c.fillStyle = rad(c, bx - 24, by - 26, 6, br * 1.5, [[0, "#fff0d2"], [.45, "#d98a5a"], [1, "#3b100c"]]); c.fillRect(bx - br, by - br, br * 2, br * 2);
+      for (let y = -br; y < br; y += 11) for (let x = -br; x < br; x += 11) { c.fillStyle = r() < .16 ? "rgba(255,250,225,.95)" : "rgba(50,10,8," + (r() * .5) + ")"; c.fillRect(bx + x + 1, by + y + 1, 9, 9); }
+      c.restore(); glow(c, bx - 20, by - 22, 130, "rgba(255,210,150,.55)");
+      c.lineCap = "round";
+      for (let i = 0; i < 150; i++) { const a = -Math.PI * (.08 + r() * .84), d0 = 60 + r() * 330, l = 6 + r() * 22, x = W / 2 + Math.cos(a) * d0 * 1.25, y = H * .84 + Math.sin(a) * d0; c.strokeStyle = ["#ffe9a8", "#ffb347", "#ff6a2b"][Math.floor(r() * 3)]; c.globalAlpha = .45 + r() * .55; c.lineWidth = 1 + r() * 2; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
+      c.globalAlpha = 1;
+    },
     rain(c, r) { // a pink city night in the rain: bokeh, streaks and falling hearts
       fill(c, lin(c, 0, 0, 0, H, [[0, "#2a0b2a"], [1, "#5c1340"]]));
       for (let i = 0; i < 45; i++) glow(c, r() * W, r() * H, 20 + r() * 60, ["rgba(255,90,170,.5)", "rgba(255,200,120,.45)", "rgba(140,170,255,.4)"][i % 3]);

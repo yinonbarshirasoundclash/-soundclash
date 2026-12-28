@@ -2084,7 +2084,7 @@
       crowd = new VirtualCrowd(be);
       be.onState(st => crowd.onState(st));
       await sleep(300);
-      /* the glam round leads: Bad Romance vs It's Raining Men (round 9) is the
+      /* the glam round leads: Bad Romance vs Hot Stuff (round 9) is the
          recorded round and the first round of every loop (ינון, 14.11.2026) */
       const LEAD = Math.min(N - 1, 8);
       if (rec) { const r = Math.min(N - 1, Math.max(0, (+qs.get("r") || LEAD + 1) - 1)); await lap([r]); say(""); return; }
