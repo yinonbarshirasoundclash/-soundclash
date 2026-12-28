@@ -554,7 +554,7 @@ DUELS_SECTION = """<section id="duels">
         <div class="theme">מסיבת ריקודים</div>
         <div class="side tv"><span class="who latin">TV</span><b>Bad Romance</b><small>גוסיפ גירל</small></div>
         <div class="mini-vs latin">VS</div>
-        <div class="side film"><span class="who latin">FILM</span><b>It's Raining Men</b><small>היומן של ברידג׳ט ג׳ונס</small></div>
+        <div class="side film"><span class="who latin">FILM</span><b>Hot Stuff</b><small>הפול מונטי</small></div>
       </div>
       <div class="duel-row reveal">
         <div class="theme">הריקוד</div>
