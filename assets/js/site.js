@@ -7,11 +7,10 @@
 
 /* ---- הגדרות מרכזיות. זה המקום היחיד שצריך לערוך. ---- */
 window.SC_CONFIG = {
-  /* לאן נשלח טופס ההזמנה במייל (דרך FormSubmit, בלי חשבון).
-     בשליחה הראשונה FormSubmit שולח לכתובת הזו מייל "Activate Form",
-     וצריך ללחוץ בו פעם אחת. עד אז, ואם השליחה נכשלת, הטופס מציע וואטסאפ.
-     אם השדה ריק, הטופס נופל ישר לוואטסאפ כמו קודם. */
-  formEmail: "stageart.pnima@gmail.com",
+  /* מפתח Web3Forms של טופס ההזמנה. הטפסים נשלחים במייל ל-stageart.pnima@gmail.com
+     (החשבון ב-app.web3forms.com, נכנסים עם גוגל של stageart). זה מפתח ציבורי.
+     אם השדה ריק, או שהשליחה נכשלת, הטופס מציע וואטסאפ. */
+  formKey: "53f617fd-4666-42ec-89c8-51c538e391d6",
 
   whatsapp: "972546738192",
   phone:    "0546738192"
@@ -279,10 +278,10 @@ window.SC_CONFIG = {
       if (d.get("_honey")) { form.reset(); return; }
 
       if (window.fbq) window.fbq("track", "Lead");
-      var to = (window.SC_CONFIG.formEmail || "").trim();
+      var key = (window.SC_CONFIG.formKey || "").trim();
 
-      /* אין כתובת מייל — נופלים לוואטסאפ, שתמיד עובד */
-      if (!to) {
+      /* אין מפתח — נופלים לוואטסאפ, שתמיד עובד */
+      if (!key) {
         window.open("https://wa.me/" + window.SC_CONFIG.whatsapp + "?text=" + encodeURIComponent(buildWaText()), "_blank", "noopener");
         msg.setAttribute("data-state", "ok");
         msg.textContent = "נפתח לך וואטסאפ עם כל הפרטים — רק ללחוץ שליחה.";
@@ -300,17 +299,17 @@ window.SC_CONFIG = {
         "גודל קהל": d.get("size") || "",
         "הערות": d.get("message") || "",
         "נשלח מהעמוד": location.pathname,
-        _subject: "פנייה חדשה מהאתר: " + (d.get("type") || "") + (d.get("org") ? " · " + d.get("org") : ""),
-        _template: "table",
-        _captcha: "false"
+        access_key: key,
+        subject: "פנייה חדשה מהאתר: " + (d.get("type") || "") + (d.get("org") ? " · " + d.get("org") : ""),
+        from_name: "Soundclash · האתר"
       };
-      if (d.get("email")) payload._replyto = d.get("email");
+      if (d.get("email")) payload.replyto = d.get("email");
 
       var btn = form.querySelector('button[type="submit"]');
       var original = btn.textContent;
       btn.disabled = true; btn.textContent = "שולח…";
 
-      fetch("https://formsubmit.co/ajax/" + encodeURIComponent(to), {
+      fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload)
